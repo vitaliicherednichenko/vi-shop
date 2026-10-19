@@ -1,0 +1,4 @@
+<% verification_token = ENV['GOOGLE_SITE_VERIFICATION'].presence %>
+<% if verification_token %>
+  <%= tag.meta(name: 'google-site-verification', content: verification_token) %>
+<% end %>

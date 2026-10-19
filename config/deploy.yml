@@ -49,6 +49,7 @@ env:
     - DATABASE_URL
     - TELEGRAM_BOT_TOKEN
     - TELEGRAM_CHAT_ID
+    - GOOGLE_SITE_VERIFICATION
 
 # Aliases are triggered with "bin/kamal <alias>". You can overwrite arguments on invocation:
 # "bin/kamal app logs -r job" will tail logs from the first server in the job section.
