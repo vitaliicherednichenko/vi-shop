@@ -1,0 +1,34 @@
+es:
+  spree:
+    admin:
+      page_builder:
+        recipe:
+          parts: Partes de la receta
+          intro: Introducción
+          meta: Tiempo / porciones / dificultad
+          ingredients: Ingredientes
+          steps: Paso a paso
+          tips: Consejos y notas
+          nutrition: Valor nutricional
+          topics: Cocina y temas
+          tags: Etiquetas
+    storefront:
+      recipe:
+        no_recipe: "Este producto todavía no tiene receta: la sección no se muestra en la tienda."
+        ingredients: Ingredientes
+        steps: Receta paso a paso
+        step: Paso
+        nutrition: Valor nutricional
+        cooking_time: Tiempo de preparación
+        servings: Porciones
+        difficulty: Dificultad
+        topics: Temas
+        tags: 'Etiquetas:'
+        previous_step: Pasos anteriores
+        next_step: Pasos siguientes
+        daily_value: del valor diario
+        source: Receta original
+        difficulty_levels:
+          easy: Fácil
+          medium: Medio
+          hard: Difícil

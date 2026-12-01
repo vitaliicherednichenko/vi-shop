@@ -1,0 +1,34 @@
+ru:
+  spree:
+    admin:
+      page_builder:
+        recipe:
+          parts: Части рецепта
+          intro: Вступление
+          meta: Время / порции / сложность
+          ingredients: Ингредиенты
+          steps: Пошагово
+          tips: Советы и заметки
+          nutrition: Пищевая ценность
+          topics: Кухня и темы
+          tags: Теги
+    storefront:
+      recipe:
+        no_recipe: У этого товара ещё нет рецепта — в витрине секция не показывается.
+        ingredients: Ингредиенты
+        steps: Пошаговый рецепт
+        step: Шаг
+        nutrition: Пищевая ценность
+        cooking_time: Приготовление
+        servings: Порции
+        difficulty: Сложность
+        topics: Темы
+        tags: 'Теги:'
+        previous_step: Предыдущие шаги
+        next_step: Следующие шаги
+        daily_value: от суточной нормы
+        source: Оригинал рецепта
+        difficulty_levels:
+          easy: Легко
+          medium: Средне
+          hard: Сложно

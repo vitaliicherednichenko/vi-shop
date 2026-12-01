@@ -40,7 +40,10 @@ module Spree
     end
 
     def gallery_image_assets(assets)
-      assets.to_a.select { |asset| asset.try(:media_type).in?([nil, 'image']) && asset.attachment.attached? }
+      assets.to_a.select do |asset|
+        asset.try(:media_type).in?([nil, 'image']) && asset.attachment.attached? &&
+          !asset.alt.to_s.start_with?('step:')
+      end
     end
 
     def video_thumbnail_url(url)

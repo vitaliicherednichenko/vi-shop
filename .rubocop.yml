@@ -122,3 +122,7 @@ Lint/MissingSuper:
 Lint/UnusedMethodArgument:
   Exclude:
     - 'app/services/**/*'
+
+Naming/PredicateMethod:
+  Exclude:
+    - 'app/services/scraper_recipe_importer.rb'

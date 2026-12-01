@@ -2,6 +2,16 @@ uk:
   spree:
     admin:
       page_builder:
+        recipe:
+          parts: Частини рецепта
+          intro: Вступ
+          meta: Час / порції / складність
+          ingredients: Інгредієнти
+          steps: Покроково
+          tips: Поради та нотатки
+          nutrition: Харчова цінність
+          topics: Кухня та теми
+          tags: Теги
         image: Зображення
         image_url_overrides_upload: Якщо задано обидва, посилання на зображення має пріоритет над завантаженим файлом.
         youtube_shorts:
@@ -56,3 +66,23 @@ uk:
       oldest_first: Найстаріші
       price_low_to_high: Ціна (від низької до високої)
       price_high_to_low: Ціна (від високої до низької)
+    storefront:
+      recipe:
+        no_recipe: У цього товару ще немає рецепта — у вітрині секція не показується.
+        ingredients: Інгредієнти
+        steps: Покроковий рецепт
+        step: Крок
+        nutrition: Харчова цінність
+        cooking_time: Приготування
+        servings: Порції
+        difficulty: Складність
+        topics: Теми
+        tags: 'Теги:'
+        previous_step: Попередні кроки
+        next_step: Наступні кроки
+        daily_value: від добової норми
+        source: Оригінал рецепта
+        difficulty_levels:
+          easy: Легко
+          medium: Середньо
+          hard: Складно

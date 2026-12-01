@@ -8,6 +8,16 @@ en:
           url_help: Enter a YouTube, Vimeo, or TikTok URL to display a video on the product page
           preview: Preview
       page_builder:
+        recipe:
+          parts: Recipe parts
+          intro: Intro
+          meta: Time / servings / difficulty
+          ingredients: Ingredients
+          steps: Step-by-step
+          tips: Tips and notes
+          nutrition: Nutrition facts
+          topics: Cuisine and topics
+          tags: Tags
         image: Image
         image_url: Image URL
         image_url_hint: Paste a direct link to the source image (e.g. https://example.com/image.jpg)
@@ -72,3 +82,23 @@ en:
         title_default: This is the default title
       youtube_shorts_slider:
         heading_default: YouTube Shorts
+    storefront:
+      recipe:
+        no_recipe: This product has no recipe yet — the section stays hidden on the storefront.
+        ingredients: Ingredients
+        steps: Step-by-step recipe
+        step: Step
+        nutrition: Nutrition facts
+        cooking_time: Cooking time
+        servings: Servings
+        difficulty: Difficulty
+        topics: Topics
+        tags: 'Tags:'
+        previous_step: Previous steps
+        next_step: Next steps
+        daily_value: Daily value
+        source: Original recipe
+        difficulty_levels:
+          easy: Easy
+          medium: Medium
+          hard: Hard

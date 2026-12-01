@@ -1,0 +1,172 @@
+<%# Recipe section. Rendered on Spree::Pages::ProductDetails, which passes `product` to every section. %>
+<% product = local_assigns[:product] %>
+<% recipe = product.present? ? product_recipe(product) : nil %>
+
+<% if recipe.blank? %>
+  <% if page_builder_enabled? %>
+    <div class="page-container py-10" style="<%= section_styles(section) %>">
+      <p class="text-sm opacity-60"><%= Spree.t('storefront.recipe.no_recipe') %></p>
+    </div>
+  <% end %>
+<% else %>
+  <div class="page-container" style="<%= section_styles(section) %>">
+    <section class="recipe">
+      <% if section.preferred_heading.present? %>
+        <% heading_size = case section.preferred_heading_size
+                          when 'small' then 'text-lg lg:text-xl'
+                          when 'medium' then 'text-xl lg:text-2xl'
+                          else 'text-3xl lg:text-4xl'
+                          end %>
+        <h2 class="<%= heading_size %> mb-6 text-<%= section.preferred_heading_alignment %>">
+          <%= section.preferred_heading %>
+        </h2>
+      <% end %>
+
+      <% if section.preferred_show_intro && recipe['intro'].present? %>
+        <div class="recipe__intro space-y-4">
+          <% Array(recipe['intro']).each do |paragraph| %>
+            <p><%= paragraph %></p>
+          <% end %>
+        </div>
+      <% end %>
+
+      <% meta_items = section.preferred_show_meta ? recipe_meta_items(recipe) : [] %>
+      <% if meta_items.any? %>
+        <dl class="recipe__meta">
+          <% meta_items.each do |label, value| %>
+            <div>
+              <dt><%= label %></dt>
+              <dd><%= value %></dd>
+            </div>
+          <% end %>
+        </dl>
+      <% end %>
+
+      <% if section.preferred_show_ingredients && recipe['ingredient_groups'].present? %>
+        <div class="recipe__ingredients mt-10">
+          <h2 class="recipe__label"><%= Spree.t('storefront.recipe.ingredients') %></h2>
+          <div class="recipe__panel">
+            <% Array(recipe['ingredient_groups']).each_with_index do |group, index| %>
+              <% if group['group'].present? %>
+                <h3 class="text-sm uppercase tracking-wide font-semibold <%= 'mt-6' if index.positive? %> mb-2"><%= group['group'] %></h3>
+              <% end %>
+              <ul>
+                <% Array(group['items']).each do |item| %>
+                  <li><span><%= item %></span></li>
+                <% end %>
+              </ul>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+
+      <% if section.preferred_show_steps && recipe['steps'].present? %>
+        <div class="recipe__steps mt-12" data-controller="recipe-steps">
+          <div class="recipe__steps-head">
+            <h2 class="recipe__label mb-0"><%= Spree.t('storefront.recipe.steps') %></h2>
+            <div class="recipe__steps-nav">
+              <button type="button" data-action="recipe-steps#previous" data-recipe-steps-target="prev"
+                      aria-label="<%= Spree.t('storefront.recipe.previous_step') %>">
+                <span aria-hidden="true">&#8592;</span>
+              </button>
+              <button type="button" data-action="recipe-steps#next" data-recipe-steps-target="next"
+                      aria-label="<%= Spree.t('storefront.recipe.next_step') %>">
+                <span aria-hidden="true">&#8594;</span>
+              </button>
+            </div>
+          </div>
+          <ol class="recipe__steps-track" data-recipe-steps-target="track">
+            <% Array(recipe['steps']).each do |step| %>
+              <li class="recipe__step-card" data-recipe-steps-target="card">
+                <% asset = recipe_step_image(product, step) %>
+                <% if asset.present? %>
+                  <%= spree_image_tag(asset, width: 600, height: 600, alt: step['text'].to_s.truncate(120), loading: :lazy) %>
+                <% elsif step['image_url'].present? %>
+                  <%= image_tag step['image_url'], alt: step['text'].to_s.truncate(120), loading: :lazy %>
+                <% end %>
+                <div class="recipe__step-card-body">
+                  <span class="recipe__step-badge">
+                    <%= step['label'].presence || "#{Spree.t('storefront.recipe.step')} #{step['number']}" %>
+                  </span>
+                  <p><%= step['text'] %></p>
+                </div>
+              </li>
+            <% end %>
+          </ol>
+        </div>
+      <% end %>
+
+      <% if section.preferred_show_tips && recipe['sections'].present? %>
+        <div class="recipe__tips mt-12 recipe__panel space-y-6">
+          <%# NOTE: `section` is the page section here, so the recipe's own blocks are `tip`. %>
+          <% Array(recipe['sections']).each do |tip| %>
+            <div>
+              <% if tip['heading'].present? %>
+                <h2 class="text-lg font-bold mb-2"><%= tip['heading'] %></h2>
+              <% end %>
+              <% Array(tip['text']).each do |paragraph| %>
+                <p class="mb-3 last:mb-0"><%= paragraph %></p>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+
+      <% if section.preferred_show_nutrition && recipe['nutrition'].present? %>
+        <div class="recipe__nutrition mt-12" data-controller="recipe-reveal">
+          <h2 class="recipe__label"><%= Spree.t('storefront.recipe.nutrition') %></h2>
+          <% Array(recipe['nutrition']).each do |table| %>
+            <div class="mb-8 last:mb-0">
+              <% if table['title'].present? %>
+                <h3 class="text-base font-semibold"><%= table['title'] %></h3>
+              <% end %>
+              <div class="recipe__rings">
+                <% Array(table['values']).each do |value| %>
+                  <% percentage = recipe_nutrition_percentage(value['label'], value['value']) %>
+                  <div class="recipe__ring" data-recipe-reveal-target="item" data-percentage="<%= percentage %>"
+                       title="<%= "#{percentage}% #{Spree.t('storefront.recipe.daily_value')}" if percentage %>">
+                    <div class="recipe__ring-wrap">
+                      <svg viewBox="0 0 100 100" aria-hidden="true">
+                        <circle class="ring-track" cx="50" cy="50" r="44"></circle>
+                        <circle class="ring-value" cx="50" cy="50" r="44" data-recipe-ring></circle>
+                      </svg>
+                      <div class="recipe__ring-content">
+                        <span class="recipe__ring-value">
+                          <%= value['value'] %><% if value['unit'].present? %><span class="recipe__ring-unit"><%= value['unit'] %></span><% end %>
+                        </span>
+                      </div>
+                    </div>
+                    <span class="recipe__ring-label"><%= value['label'] %></span>
+                  </div>
+                <% end %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+
+      <% topic_taxons = section.preferred_show_topics ? recipe_topic_taxons(product) : [] %>
+      <% cuisines = section.preferred_show_topics ? Array(recipe['cuisine']) : [] %>
+      <% if cuisines.any? || topic_taxons.any? %>
+        <div class="recipe__topics mt-10 flex flex-wrap gap-2">
+          <% cuisines.each do |cuisine| %>
+            <span class="recipe__chip"><%= cuisine %></span>
+          <% end %>
+          <% topic_taxons.each do |taxon| %>
+            <%= link_to taxon.name, spree.nested_taxons_path(taxon), class: 'recipe__chip' %>
+          <% end %>
+        </div>
+      <% end %>
+
+      <% product_tags = section.preferred_show_tags ? product.tags.map(&:name).reject(&:blank?) : [] %>
+      <% if product_tags.any? %>
+        <div class="recipe__tags mt-6 flex flex-wrap items-center gap-2">
+          <span class="recipe__tags-label"><%= Spree.t('storefront.recipe.tags') %></span>
+          <% product_tags.each do |tag| %>
+            <span class="recipe__chip">#<%= tag %></span>
+          <% end %>
+        </div>
+      <% end %>
+    </section>
+  </div>
+<% end %>

@@ -1894,3 +1894,303 @@ body:has(.currency-and-locale-modal:not(.hidden)) .page-contents {
 .pagy.series-nav a[role="separator"] {
   width: 2rem;
 }
+
+/* ---------------------------------------------------------------------------
+   Recipe product page. Reading-first layout: one narrow column, filled section
+   labels, numbered step badges and full-width step photos. Colours live in
+   variables so the accent can be retuned without touching the markup.
+   --------------------------------------------------------------------------- */
+:root {
+  --recipe-accent: #b02a1f;
+  --recipe-accent-text: #ffffff;
+  --recipe-panel: #faf3ea;
+  --recipe-measure: 48rem;
+}
+
+.recipe {
+  max-width: var(--recipe-measure);
+  margin-inline: auto;
+}
+
+.recipe p {
+  @apply text-base leading-7;
+}
+
+.recipe__label {
+  display: inline-block;
+  background-color: var(--recipe-accent);
+  color: var(--recipe-accent-text);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+
+  @apply text-sm font-bold px-4 py-2 mb-5;
+}
+
+.recipe__meta {
+  @apply grid grid-cols-3 gap-px my-8;
+
+  background-color: var(--border-default-color);
+  border: 1px solid var(--border-default-color);
+}
+
+.recipe__meta div {
+  background-color: var(--background);
+
+  @apply px-4 py-3 text-center;
+}
+
+.recipe__meta dt {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+
+  @apply text-xs text-neutral-500;
+}
+
+.recipe__meta dd {
+  @apply mt-1 text-base font-semibold;
+}
+
+.recipe__panel {
+  background-color: var(--recipe-panel);
+
+  @apply rounded-lg px-5 py-6 sm:px-7 sm:py-7;
+}
+
+.recipe__ingredients li {
+  @apply flex gap-3 py-2 border-b border-black/10 last:border-0;
+}
+
+.recipe__ingredients li::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: 0.6rem;
+  border-radius: 9999px;
+  background-color: var(--recipe-accent);
+}
+
+.recipe__step {
+  @apply mb-10 last:mb-0;
+}
+
+.recipe__step-badge {
+  background-color: var(--recipe-accent);
+  color: var(--recipe-accent-text);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+
+  @apply inline-block text-xs font-bold px-3 py-1.5 mb-3;
+}
+
+.recipe__step img {
+  @apply w-full h-auto rounded-md mt-4;
+}
+
+.recipe__nutrition table {
+  @apply w-full text-sm;
+}
+
+.recipe__nutrition tr {
+  @apply border-b border-black/10 last:border-0;
+}
+
+.recipe__nutrition th {
+  @apply text-left font-normal py-2.5 pr-4;
+}
+
+.recipe__nutrition td {
+  @apply py-2.5 text-right font-semibold whitespace-nowrap;
+}
+
+.recipe__chip {
+  border: 1px solid var(--border-default-color);
+
+  @apply inline-block text-xs uppercase tracking-wide rounded-full px-3 py-1;
+}
+
+.recipe__chip:hover {
+  border-color: var(--recipe-accent);
+  color: var(--recipe-accent);
+}
+
+/* Nutrition rings: one donut per nutrient, filled on scroll via the recipe-reveal controller. */
+.recipe__rings {
+  @apply grid gap-6 mt-4;
+
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+}
+
+.recipe__ring {
+  @apply flex flex-col items-center text-center;
+
+  opacity: 0;
+  transform: translateY(0.75rem);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.recipe__ring.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.recipe__ring-wrap {
+  @apply relative;
+
+  width: 7rem;
+  height: 7rem;
+}
+
+.recipe__ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.recipe__ring circle {
+  fill: none;
+  stroke-width: 7;
+}
+
+.recipe__ring .ring-track {
+  stroke: var(--recipe-panel);
+}
+
+.recipe__ring .ring-value {
+  stroke: var(--recipe-accent);
+  stroke-linecap: round;
+  stroke-dasharray: 999;
+  stroke-dashoffset: 999;
+  transition: stroke-dashoffset 1s ease-out;
+}
+
+.recipe__ring-content {
+  @apply absolute inset-0 flex flex-col items-center justify-center;
+}
+
+.recipe__ring-value {
+  @apply text-xl font-bold leading-none;
+}
+
+.recipe__ring-unit {
+  @apply text-xs font-normal;
+}
+
+.recipe__ring-label {
+  @apply mt-3 text-xs uppercase tracking-wide text-neutral-600;
+}
+
+/* Step cards: photo on top, text underneath, each card sliding in as it is scrolled to. */
+.recipe__step-card {
+  background-color: var(--background);
+  border: 1px solid var(--border-default-color);
+
+  @apply rounded-xl overflow-hidden mb-6 last:mb-0;
+
+  opacity: 0;
+  transform: translateY(2rem) scale(0.985);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.recipe__step-card.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.recipe__step-card img {
+  @apply w-full h-auto block;
+
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.recipe__step-card-body {
+  @apply px-5 py-5 sm:px-6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recipe__ring,
+  .recipe__step-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .recipe__ring .ring-value {
+    transition: none;
+  }
+}
+
+/* Steps carousel: up to four cards per row on desktop, snapped horizontal scrolling. */
+.recipe__steps-head {
+  @apply flex items-end justify-between gap-4 mb-5;
+}
+
+.recipe__steps-nav {
+  @apply flex gap-2;
+}
+
+.recipe__steps-nav button {
+  border: 1px solid var(--border-default-color);
+  color: var(--recipe-accent);
+
+  @apply flex items-center justify-center w-10 h-10 rounded-full transition;
+}
+
+.recipe__steps-nav button:hover:not(:disabled) {
+  background-color: var(--recipe-accent);
+  color: var(--recipe-accent-text);
+  border-color: var(--recipe-accent);
+}
+
+.recipe__steps-nav button:disabled {
+  @apply opacity-30 cursor-default;
+}
+
+.recipe__steps-track {
+  @apply flex gap-4 overflow-x-auto pb-3;
+
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+
+.recipe__steps-track > .recipe__step-card {
+  @apply shrink-0 mb-0;
+
+  scroll-snap-align: start;
+  /* one card per row on phones, two on tablets, four from the desktop breakpoint up */
+  width: calc(85% - 1rem);
+}
+
+@media (min-width: 640px) {
+  .recipe__steps-track > .recipe__step-card {
+    width: calc(50% - 0.5rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .recipe__steps-track > .recipe__step-card {
+    width: calc(25% - 0.75rem);
+  }
+}
+
+.recipe__steps-track .recipe__step-card img {
+  aspect-ratio: 1 / 1;
+}
+
+.recipe__steps-track .recipe__step-card-body {
+  @apply px-4 py-4;
+}
+
+.recipe__steps-track .recipe__step-card p {
+  @apply text-sm leading-6;
+}
+
+.recipe__tags-label {
+  background-color: var(--recipe-accent);
+  color: var(--recipe-accent-text);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+
+  @apply text-xs font-bold px-2.5 py-1;
+}

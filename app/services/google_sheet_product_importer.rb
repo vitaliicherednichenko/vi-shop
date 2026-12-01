@@ -23,6 +23,7 @@ class GoogleSheetProductImporter
   IMAGE_KEYS = %i[image_urls image_url].freeze
   TRANSLATED_FIELDS = %w[name description].freeze
   TRANSLATION_HEADER = /\A(#{TRANSLATED_FIELDS.join('|')}):([a-z]{2}(?:-[a-z]{2})?)\z/i
+  RECIPE_HEADER = /\A(#{Recipes::CSVFormat::KEYS.join('|')})(?::([a-z]{2}(?:-[a-z]{2})?))?\z/i
 
   def initialize(sheet_url, store: nil)
     @sheet_url = sheet_url.to_s.strip
@@ -105,13 +106,16 @@ class GoogleSheetProductImporter
     product.store = @store if store_changed
     product.save!
 
+    recipes_changed = apply_recipes(product, attrs)
+
     properties_changed = apply_properties(product, row, attrs)
     taxons_changed = apply_taxons(product, attrs)
+    topics_changed = apply_topics(product, attrs)
     image_changed = sync_image(product, attrs)
 
     if new_record
       result.created += 1
-    elsif attributes_changed || store_changed || properties_changed || taxons_changed || image_changed
+    elsif attributes_changed || store_changed || properties_changed || taxons_changed || topics_changed || image_changed || recipes_changed
       result.updated += 1
     end
   end
@@ -149,6 +153,26 @@ class GoogleSheetProductImporter
     if attrs[:card_size].present? && product.respond_to?(:card_size=)
       product.card_size = attrs[:card_size].to_s.strip.downcase
     end
+
+    product.tag_list = split_list(attrs[:tags]) if attrs.key?(:tags) && product.respond_to?(:tag_list=)
+  end
+
+  def apply_recipes(product, attrs)
+    return false unless product.respond_to?(:recipes=)
+
+    cells_by_locale = Hash.new { |hash, key| hash[key] = {} }
+    attrs.each do |key, value|
+      match = RECIPE_HEADER.match(key.to_s)
+      next if match.nil?
+
+      locale = (match[2].presence || I18n.default_locale).to_s.downcase
+      cells_by_locale[locale][match[1].downcase.to_sym] = value
+    end
+    return false if cells_by_locale.empty?
+
+    before = product.recipes
+    product.recipes = cells_by_locale.transform_values { |cells| Recipes::CSVFormat.parse(cells) }
+    before != product.reload.recipes
   end
 
   def parse_price(value)
@@ -212,6 +236,54 @@ class GoogleSheetProductImporter
 
     product_property.destroy
     true
+  end
+
+  TOPICS_TAXONOMY = "Topics"
+  TOPICS_HEADER = /\Atopics(?::([a-z]{2}(?:-[a-z]{2})?))?\z/i
+
+  def split_list(value)
+    value.to_s.split(/[;,\n]+/).map(&:strip).reject(&:blank?)
+  end
+
+  def apply_topics(product, attrs)
+    by_locale = {}
+    attrs.each do |key, value|
+      match = TOPICS_HEADER.match(key.to_s)
+      next if match.nil?
+
+      by_locale[(match[1].presence || I18n.default_locale).to_s.downcase] = split_list(value)
+    end
+    return false if by_locale.empty?
+
+    base_names = by_locale[I18n.default_locale.to_s].presence || by_locale.values.find(&:present?)
+    return false if base_names.blank?
+
+    taxonomy = Spree::Taxonomy.find_or_create_by!(name: TOPICS_TAXONOMY, store: @store)
+    taxons = base_names.each_with_index.map do |name, index|
+      translations = by_locale.each_with_object({}) do |(locale, names), memo|
+        memo[locale] = names[index] if names.size == base_names.size && names[index].present?
+      end
+      find_or_create_topic_taxon(taxonomy, name, translations)
+    end
+
+    missing = taxons - product.taxons
+    return false if missing.empty?
+
+    product.taxons << missing
+    true
+  end
+
+  def find_or_create_topic_taxon(taxonomy, name, translations)
+    root = taxonomy.root
+    taxon = Mobility.with_locale(I18n.default_locale) do
+      Spree::Taxon.where(parent_id: root.id).where('LOWER(spree_taxons.name) = ?', name.downcase).first
+    end
+    taxon ||= Mobility.with_locale(I18n.default_locale) { Spree::Taxon.create!(name: name, taxonomy: taxonomy, parent_id: root.id) }
+    translations.each do |locale, value|
+      Mobility.with_locale(locale) { taxon.name = value if taxon.name != value }
+    end
+    taxon.save! if taxon.changed?
+    taxon
   end
 
   def apply_taxons(product, attrs)

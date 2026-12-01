@@ -63,6 +63,50 @@ module Vi
         self.public_metadata = (public_metadata || {}).merge('card_size' => value.to_s)
       end
 
+      RECIPE_NAMESPACE = 'recipe' unless const_defined?(:RECIPE_NAMESPACE, false)
+      RECIPE_LOCALES = %w[en uk ru es].freeze unless const_defined?(:RECIPE_LOCALES, false)
+
+      def recipe(locale = I18n.locale)
+        stored = recipes
+        return if stored.blank?
+
+        stored[locale.to_s].presence ||
+          stored[I18n.default_locale.to_s].presence ||
+          stored.values.find(&:present?)
+      end
+
+      def recipe?(locale = I18n.locale)
+        recipe(locale).present?
+      end
+
+      def recipes
+        metafields.select { |metafield| metafield.metafield_definition&.namespace == RECIPE_NAMESPACE }.
+          each_with_object({}) do |metafield, memo|
+            body = metafield.serialize_value
+            memo[metafield.metafield_definition.key] = body if body.is_a?(Hash) && body.present?
+          end
+      end
+
+      def recipes=(payloads)
+        payloads.to_h.each do |locale, body|
+          locale = locale.to_s
+          next if locale.blank?
+
+          ProductDecorator.ensure_recipe_metafield_definition!(locale)
+          set_metafield("#{RECIPE_NAMESPACE}.#{locale}", body.presence)
+        end
+      end
+
+      def self.ensure_recipe_metafield_definition!(locale)
+        ::Spree::MetafieldDefinition.find_or_create_by!(
+          namespace: RECIPE_NAMESPACE, key: locale.to_s, resource_type: 'Spree::Product'
+        ) do |definition|
+          definition.metafield_type = 'Spree::Metafields::Json'
+          definition.name = "Recipe (#{locale})"
+          definition.display_on = 'both'
+        end
+      end
+
       def video_url
         public_metadata&.dig('video_url')
       end

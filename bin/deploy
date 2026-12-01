@@ -5,7 +5,7 @@
 # Loads secrets, runs `kamal deploy`, then prints container status.
 # Secrets come from two gitignored files (never committed):
 #   .env        -> KAMAL_REGISTRY_PASSWORD, RAILS_MASTER_KEY (also used by local dev)
-#   .env.deploy -> DATABASE_URL (production DB on the kamal docker network)
+#   .env.deploy -> DATABASE_URL, POSTGRES_PASSWORD (production DB on the kamal docker network)
 #
 # DATABASE_URL lives in .env.deploy (NOT .env) on purpose: dotenv-rails auto-loads
 # .env in development, and the production value (host: menu-spree-db) only resolves
@@ -27,6 +27,7 @@ set +a
 
 [ -n "${KAMAL_REGISTRY_PASSWORD:-}" ] || { echo "ABORT: KAMAL_REGISTRY_PASSWORD empty"; exit 1; }
 [ -n "${RAILS_MASTER_KEY:-}" ]        || { echo "ABORT: RAILS_MASTER_KEY empty"; exit 1; }
+[ -n "${POSTGRES_PASSWORD:-}" ]       || { echo "ABORT: POSTGRES_PASSWORD empty (add it to .env.deploy) — .kamal/secrets builds DATABASE_URL from it, an empty value makes the new container die with 'fe_sendauth: no password supplied'"; exit 1; }
 case "${DATABASE_URL:-}" in
   *@menu-spree-db:*/vi_shop_production) ;;
   "") echo "ABORT: DATABASE_URL empty (check .env.deploy)"; exit 1 ;;

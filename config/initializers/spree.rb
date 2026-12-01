@@ -85,6 +85,7 @@ Rails.application.config.after_initialize do
   Rails.application.config.spree.page_sections << Spree::PageSections::RiskReducers
   Rails.application.config.spree.page_sections << Spree::PageSections::CollectionSlider
   Rails.application.config.spree.page_sections << Spree::PageSections::YoutubeShortsSlider
+  Rails.application.config.spree.page_sections << Spree::PageSections::Recipe
   # Rails.application.config.spree.shipping_methods << Spree::ShippingMethods::SuperExpensiveNotVeryFastShipping
   # Rails.application.config.spree.payment_methods << Spree::PaymentMethods::VerySafeAndReliablePaymentMethod
 
