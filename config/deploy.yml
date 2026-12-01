@@ -22,6 +22,13 @@ proxy:
   host: menu-spree.online
   app_port: 3000
 
+# How long kamal-proxy waits for a new container to answer the health check
+# before giving up. The default of 30s is not enough here: this box has 2 cores
+# and also runs postgres, redis and a second app, so a cold Rails boot
+# (db:prepare + eager loading Spree) does not finish in time and the deploy
+# fails with "target failed to become healthy within configured timeout".
+deploy_timeout: 120
+
 # Credentials for your image host.
 registry:
   # Docker Hub is the default — leave `server` unset for Docker Hub.
@@ -42,10 +49,9 @@ builder:
 # Inject ENV variables into containers (secrets come from .kamal/secrets).
 #
 env:
-  clear:
-    REDIS_URL: redis://menu-spree-redis:6379/0
   secret:
     - RAILS_MASTER_KEY
+    - REDIS_URL
     - DATABASE_URL
     - TELEGRAM_BOT_TOKEN
     - TELEGRAM_CHAT_ID
@@ -96,6 +102,17 @@ accessories:
   redis:
     image: redis:7-alpine
     host: 46.225.112.132
-    port: 6379
+    # Loopback only. Published on 0.0.0.0 this is an open, unauthenticated Redis
+    # on the public internet - which is how it previously ended up with a
+    # requirepass nobody here set. Containers reach it over the `kamal` network
+    # by name, so no public binding is needed.
+    port: "127.0.0.1:6379:6379"
+    env:
+      secret:
+        - REDIS_PASSWORD
+    # The $ is escaped so the SSH shell on the host leaves it alone; it must reach
+    # the container's own sh, which expands it from redis.env. Unescaped, the host
+    # shell substitutes an empty string and redis starts with no password at all.
+    cmd: 'sh -c "redis-server --requirepass \$REDIS_PASSWORD"'
     directories:
       - data:/data

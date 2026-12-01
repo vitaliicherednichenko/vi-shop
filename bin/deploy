@@ -28,6 +28,8 @@ set +a
 [ -n "${KAMAL_REGISTRY_PASSWORD:-}" ] || { echo "ABORT: KAMAL_REGISTRY_PASSWORD empty"; exit 1; }
 [ -n "${RAILS_MASTER_KEY:-}" ]        || { echo "ABORT: RAILS_MASTER_KEY empty"; exit 1; }
 [ -n "${POSTGRES_PASSWORD:-}" ]       || { echo "ABORT: POSTGRES_PASSWORD empty (add it to .env.deploy) — .kamal/secrets builds DATABASE_URL from it, an empty value makes the new container die with 'fe_sendauth: no password supplied'"; exit 1; }
+[ -n "${REDIS_PASSWORD:-}" ]         || { echo "ABORT: REDIS_PASSWORD empty (add it to .env.deploy) — an empty --requirepass starts Redis with NO authentication"; exit 1; }
+[ "${#REDIS_PASSWORD}" -ge 24 ]     || { echo "ABORT: REDIS_PASSWORD shorter than 24 chars — Redis accepts tens of thousands of guesses per second"; exit 1; }
 case "${DATABASE_URL:-}" in
   *@menu-spree-db:*/vi_shop_production) ;;
   "") echo "ABORT: DATABASE_URL empty (check .env.deploy)"; exit 1 ;;

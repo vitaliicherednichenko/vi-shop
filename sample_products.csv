@@ -1,6 +1,148 @@
-name,name:uk,name:ru,name:es,price,sku,description,description:uk,image_url,video_url,card_size,taxons,property:Calories,property:Weight
-Espresso Classico,Еспресо Класіко,Эспрессо Классико,Espresso Clásico,4.50,COFFEE-ESP01,"Rich single-origin espresso with notes of dark chocolate and caramel.","Насичене моносортове еспресо з нотами чорного шоколаду та карамелі.",https://picsum.photos/seed/espresso/800/800,https://www.youtube.com/watch?v=dQw4w9WgXcQ,normal,Categories > Drinks > Coffee,5 kcal,30 ml
-Margherita Pizza,Піца Маргарита,Пицца Маргарита,Pizza Margarita,9.90,PIZZA-MARG1,"Classic Neapolitan pizza with San Marzano tomatoes and mozzarella.",,https://picsum.photos/seed/margherita/800/800,,wide,Categories > Food > Pizza,800 kcal,550 g
-Caesar Salad,Салат Цезар,Салат Цезарь,Ensalada César,7.25,SALAD-CAES1,"Crisp romaine, house Caesar dressing, parmesan and croutons.",,https://picsum.photos/seed/caesar/800/800,,normal,Categories > Food > Salads,350 kcal,250 g
-Cheeseburger Deluxe,Чізбургер Делюкс,Чизбургер Делюкс,Hamburguesa Deluxe,11.50,BURGER-DLX1,"200g beef patty, cheddar, caramelized onions and secret sauce.",,"https://picsum.photos/seed/burger1/800/800,https://picsum.photos/seed/burger2/800/800",https://www.youtube.com/watch?v=aqz-KE-bpKQ,large,Categories > Food > Burgers; Categories > Bestsellers,950 kcal,320 g
-Tiramisu,Тірамісу,Тирамису,Tiramisú,5.75,DESSERT-TIR1,"Traditional Italian dessert with mascarpone and espresso-soaked ladyfingers.",,https://picsum.photos/seed/tiramisu/800/800,,normal,Categories > Desserts,450 kcal,150 g
+name,name:uk,sku,price,image_url,video_url,card_size,taxons,topics,topics:uk,tags,intro,ingredients,steps,tips,nutrition,servings,cooking_time,difficulty,rating,source_url,seo_title,seo_description,seo_keywords,cuisine,intro:uk,ingredients:uk,steps:uk,tips:uk,nutrition:uk,servings:uk,cooking_time:uk,difficulty:uk,rating:uk,source_url:uk,seo_title:uk,seo_description:uk,seo_keywords:uk,cuisine:uk
+Fermented Watermelon in a 3-Liter Jar: A Simple Recipe,Квашений кавун у 3-літровій банці: простий рецепт,RCP-0101,1,https://klopotenko.com/wp-content/uploads/2026/09/kvasheniy-kavun-img.jpg?v=1789992183,,normal,Categories > Vegetarian Recipes; Categories > No-Heat Cooking; Categories > Winter Preparations; Categories > Appetizers; Categories > Cold Appetizers,What to Cook During Lent; What to Cook for Every Day,Що приготувати в піст; Що приготувати на кожен день,Watermelon,"For centuries, our ancestors used natural fermentation not only to preserve the harvest for a long time, but also to give familiar ingredients a new, richer flavor and a more interesting texture. And although we are most used to fermented cucumbers and cabbage, you can also ferment more unusual produce — for example, watermelons.
+Fermented watermelon takes on a sour-sweet flavor with pleasant slightly salty notes and the aftertaste of natural fermentation. In addition, fermented watermelon is enriched with beneficial lactic acid bacteria, which improve digestion and support the gut microflora. And if you want the watermelon to last a whole year, make canned watermelon for winter using my recipe.","## For a 3 l jar:
+1 medium watermelon
+1 tbsp salt
+4 tbsp sugar
+~ 1-2 l cold water","Wash the watermelon and cut it into triangular wedges so that they pass freely through the neck of a 3-liter jar.
+Pack the watermelon pieces snugly, but without pressing down, into a clean 3-liter jar.
+Add 1 tbsp salt and 4 tbsp sugar to the jar. Pour clean cold water over the watermelon pieces so that it completely covers the watermelon. Cover the jar with a nylon lid.
+Leave the jar of watermelon to ferment at room temperature for 3 days. During this time, the watermelon will ferment, become juicy, and acquire a pleasant sour-sweet flavor.
+After fermenting, move the jar to the refrigerator for storage — the low temperature will slow down the fermentation process. Serve the watermelon well chilled.","## Which Watermelon Is Best for Fermenting
+For fermenting, it is best to choose watermelons that are not overripe, with pink or light red flesh. Very sugary and soft ripe watermelons can lose their shape during fermentation. By the way, did you know that watermelon rind can also be edible? Try jam made from watermelon rinds, orange, and lemon.
+## Salt and Water for Successful Fermentation
+For fermenting, use filtered, spring, or settled cold water. Never pour hot water over the watermelon, because fermentation happens naturally thanks to the work of lactic acid bacteria, which it is important not to destroy.
+As for salt, use ordinary non-iodized coarse kitchen rock salt without additives. It is better not to use extra-fine salt or iodized salt, as the result will be unpredictable.
+## How to Make Fermented Watermelon","## Per 100 grams of the finished dish
+Kilocalories: 35
+Protein: 0.6 g
+Fat: 0.2 g
+Carbohydrates: 7.5 g
+Fiber: 0.4 g
+Sugar: 5.2 g
+Glycemic index: 50",3,10 min + 3 days,Easy,5.0 / 5 (1 votes),https://klopotenko.com/kvashenyj-kavun-u-3-litrovij-banczi-prostyj-reczept-vid-yevgena-klopotenka/,Fermented Watermelon in a Jar. Recipe for 3 Liters,"Try an unusual appetizer - watermelon fermented in cold water. Thanks to fermentation, the watermelon keeps for about two months and takes on an interesting sour-sweet flavor, with a hint of salt and fermentation. Fermented watermelon is a healthy and tasty appetizer.",fermented watermelon,Ukrainian,"Століттями наші предки використовували природну ферментацію не лише для того, щоб зберегти врожай на тривалий термін, а й щоб додати звичним інгредієнтам нового, багатшого смаку та цікавішу текстуру. І хоча найчастіше ми звикли до ферментованих огірків та капусти, втім квасити можна і більш нетипові плоди — наприклад, кавуни.
+Квашений кавун набуває кисло-солодкого смаку з приємними солонкуватими нотками та посмаком природної ферментації. Крім цього ферментований кавун збагачується корисними молочнокислими бактеріями, які покращують травлення та підтримують мікрофлору кишківника. А якщо ви хочете, щоб кавун міг простояти цілий рік, приготуйте консервований кавун на зиму за моїм рецептом.","## На 3 л банку:
+1 середній кавун
+1 ст. л. солі
+4 ст. л. цукру
+~ 1-2 л холодної води","Кавун помийте та наріжте часточками трикутної форми, щоб вони вільно проходили в горлечко 3-літрової банки.
+Щільно, але не притискаючи, складіть шматочки кавуна в чисту 3-літрову банку.
+Додайте в банку 1 ст. л. солі та 4 ст. л. цукру. Залийте шматочки кавуна чистою холодною водою так, щоб вона повністю покрила кавун. Накрийте банку капроновою кришкою.
+Залиште банку з кавуном кваситися за кімнатної температури на 3 доби. За цей час кавун закваситься, стане соковитим і набуде приємного кисло-солодкого смаку.
+Після заквашування переставте банку в холодильник на зберігання — низька температура сповільнить процес ферментації. Подавайте кавун добре охолодженим.","## Який кавун найкраще підійде для квашення
+Для квашення найкраще обирати не перестиглі кавуни із рожевим або світло-червоним м’якушем. Дуже цукрові та м’які стиглі кавуни під час квашення можуть втратити форму. До речі, а ви знали, що шкірка з кавуна також може бути їстівною? Спробуйте варення з кавунових скоринок, апельсина та лимона.
+## Сіль та вода для успішного квашення
+Для квашення використовуйте відфільтровану, джерельну або відстояну холодну воду. Заливати кавун гарячою водою в жодному разі не можна, адже ферментація відбувається природним шляхом завдяки роботі молочнокислих бактерій, які важливо не знищити.
+Щодо солі, то беріть звичайну кухонну кам’яну сіль без домішок. Сіль екстра дрібного помолу та йодовану краще не використовувати, адже результат буде непередбачуваним.
+## Як приготувати квашений кавун","## На 100 грам готової страви
+Кілокалорії: 35
+Білки: 0.6 г
+Жири: 0.2 г
+Вуглеводи: 7.5 г
+Клітковина: 0.4 г
+Цукор: 5.2 г
+Глікемічний індекс: 50",3,10 хв+3 доби,Easy,5.0 / 5 (1 голосів),https://klopotenko.com/kvashenyj-kavun-u-3-litrovij-banczi-prostyj-reczept-vid-yevgena-klopotenka/,Квашений кавун у банці. Рецепт на 3 літри,"Спробуйте незвичну закуску - квашений кавун у холодній воді. Завдяки квашенню, кавун зберігатиметься близько двох місяців та набуде цікавого кислувато-солодкого смаку, з посмаком солі та ферментації. Квашений кавун - це корисна та смачна закуска.",квашений кавун,Українська
+You'll Be Making Them All Summer! Lightly Salted Zucchini,Ви будете готувати їх все літо! Малосольні кабачки,RCP-0201,1,https://klopotenko.com/wp-content/uploads/2026/06/kabachky-malosolni-img.jpg?v=1781176907,,normal,Categories > Vegetarian Recipes; Categories > No-Power Cooking; Categories > Appetizers; Categories > Cold Appetizers,What to Cook for Dinner; What to Cook for Every Day; What to Cook for a Picnic,Що приготувати на вечерю; Що приготувати на кожен день; Що приготувати на пікнік,"Zucchini, Garlic","Besides warmth, summer brings an eternal culinary dilemma: what to do with zucchini? If you don't want to stand at the stove for long or turn on the oven, I have a simple and elegant solution — marinate the zucchini for a tasty appetizer. The light tang of apple cider vinegar, zesty garlic and aromatic spices will turn a dull zucchini into a piquant appetizer you will want to make again and again. And if you're in the mood for something classic, make lightly salted cucumbers using my recipe.","500 g zucchini
+½ tsp salt
+1 tsp sugar
+1 tbsp oil
+30 g parsley
+3 cloves garlic
+2 tbsp apple cider vinegar 6%
+⅓ tsp coriander
+⅓ tsp cumin","Wash the zucchini thoroughly and dry them. Cut the vegetables into even rings or half-rings, about 0.8-1 cm thick.
+Place the zucchini in a bowl, add ½ tsp salt, stir and leave at room temperature for 10 min. The salt will help ""draw out"" the excess liquid from the zucchini. After ten minutes, drain the zucchini in a colander or simply pour the liquid out of the bowl.
+Add 1 tsp sugar, 1 tbsp oil, 2 tbsp apple cider vinegar and the spices to the prepared zucchini — ⅓ tsp coriander, ⅓ tsp cumin, 3 cloves garlic pressed through a garlic press and 30 g finely chopped parsley.
+Cover the bowl of zucchini with plastic wrap and put it in the refrigerator to marinate for 2-3 h, then you can serve right away.","## Do You Need to Peel the Zucchini
+It is best not to peel the zucchini for this appetizer. In young vegetables the skin is thin and tasty, and also rich in vitamins and fiber. Older zucchini do have tougher skin, and they are also more watery and less flavorful, so it is better not to use them for this appetizer at all. Use them instead for casseroles, stews and soups. Also try lightly salted cucumbers in a bag with dill and horseradish.
+## How to Make the Recipe Even Tastier
+If you don't like parsley (or simply don't have it on hand), feel free to replace it with dill. For those who have a little more time and inspiration, we recommend warming the cumin and coriander in a dry pan for literally 30 sec and crushing the seeds in a mortar — such a simple step helps release the aroma and flavor of the spices and, accordingly, makes the appetizer even better. Adjust the amount of garlic and salt to your taste.
+## How Long Can Such Zucchini Be Stored
+The zucchini tastes great after just 2-3 hours of marinating. You can store it in the refrigerator in an airtight container for no more than 2-3 days. On the second day the zucchini will lose its crunch, but will still remain tasty and safe to eat. If you want to preserve summer zucchini for the whole year, make pickled zucchini for winter in a two-liter jar.
+## How to Make Lightly Salted Zucchini","## Per 100 grams of finished dish
+Kilocalories: 35
+Protein: 1.1 g
+Fat: 1.4 g
+Carbohydrates: 3.5 g
+Fiber: 1 g
+Sugar: 2.1 g
+Glycemic index: 15",4,15 min+2-3 h,Easy,4.3 / 5 (13 votes),https://klopotenko.com/vy-budete-gotuvaty-yih-vse-lito-malosolni-kabachky-za-reczeptom-yevgena-klopotenka/,Lightly Salted Zucchini,These lightly salted zucchini from a step-by-step recipe with photos are a wonderful spicy appetizer that you will happily make all summer long. The lightly salted zucchini recipe is a great way to add zucchini to your diet without frying or baking.,lightly salted zucchini recipe,Ukrainian,"Крім тепла, літо приносить з собою вічну кулінарну дилему: що робити з кабачками? Якщо ви не хочете довго стояти біля плити або вмикати духовку, у мене є просте і елегантне рішення — замаринуйте кабачки для смачної закуски. Легка кислинка яблучного оцту, пікантний часник та ароматні спеції перетворять нудний кабачок на пікантну закуску, яку захочеться готувати знову і знову. А якщо вам хочеться чогось класичного, то приготуйте малосольні огірки за моїм рецептом.","500 г кабачків
+½ ч. л. солі
+1 ч. л. цукру
+1 ст. л. олії
+30 г петрушки
+3 зубчики часнику
+2 ст. л. яблучного оцту 6 %
+⅓ ч. л. коріандру
+⅓ ч. л. кмину","Кабачки ретельно помийте та просушіть. Наріжте овочі однаковими кільцями або півкільцями, товщиною приблизно 0,8-1 см.
+Викладіть кабачки в миску, додайте ½ ч. л. солі, перемішайте та залиште за кімнатної температури на 10 хв. Сіль допоможе “витягнути” надлишок рідини із кабачків. Через десять хвилин відкиньте кабачки на друшляк або ж просто злийте рідину з миски.
+Додайте до підготовлених кабачків 1 ч. л. цукру, 1 ст. л. олії, 2 ст. л. яблучного оцту та спеції — ⅓ ч. л. коріандру, ⅓ ч. л. кмину, 3 пропущені через прес зубчики часнику та 30 г дрібно нарізаної петрушки.
+Накрийте миску з кабачками харчовою плівкою та поставте в холодильник маринуватися на 2-3 год, а опісля можете одразу подавати.","## Чи потрібно чистити кабачки
+Кабачки для цієї закуски бажано не чистити. У молодих овочів шкірка тоненька та смачна, а ще багата на вітаміни та клітковину. Старі кабачки дійсно мають жорсткішу шкірку, а ще є більш водянистими та менш смачними, тож їх краще взагалі не використовувати для цієї закуски. Натомість використайте їх для запіканки, рагу, супів. Спробуйте також малосольні огірки в пакеті з кропом і хроном.
+## Як зробити рецепт ще смачнішим
+Якщо ви не любите петрушку (або просто не маєте її під рукою), сміливо замінюйте кропом. Тим, хто має трішки більше часу та натхнення, радимо прогріти кмин та коріандр на сухій пательні буквально 30 сек та розтовкти зернята в ступці — така проста дія допоможе розкрити аромат і смак спецій, а відповідно зробить закуску ще кращою. Кількість часнику та солі регулюйте собі до смаку.
+## Скільки можна зберігати такі кабачки
+Кабачки чудово смакують вже після 2-3 годин маринування. Зберігати їх можна в холодильнику, у герметичному контейнері не більше 2-3 діб. На другу добу кабачки втратять свою хрумкість, але все ще залишатимуться смачними і безпечними до вживання. Якщо ж ви хочете зберегти літні кабачки на весь рік, то приготуйте мариновані кабачки на зиму на два літри.
+## Як приготувати малосольні кабачки","## На 100 грам готової страви
+Кілокалорії: 35
+Білки: 1.1 г
+Жири: 1.4 г
+Вуглеводи: 3.5 г
+Клітковина: 1 г
+Цукор: 2.1 г
+Глікемічний індекс: 15",4,15 хв+2-3 год,Easy,4.3 / 5 (13 голосів),https://klopotenko.com/vy-budete-gotuvaty-yih-vse-lito-malosolni-kabachky-za-reczeptom-yevgena-klopotenka/,Малосольні кабачки,"Ці малосольні кабачки за покроковим рецептом з фото є чудовою пікантною закускою, яку ви залюбки готуватимете усе літо. Рецепт малосольних кабачків є чудовим варіантом, як додати кабачки до свого раціону без смаження або випікання.",малосольні кабачки рецепт,Українська
+Quick and Tasty. Feta and Tuna Salad,Швидко і смачно. Салат з фетою та тунцем,RCP-0301,1,https://klopotenko.com/wp-content/uploads/2026/03/salat-z-fetoju-ta-tunzem_2-img.jpg,,normal,Categories > Cooking Without Electricity; Categories > Diet Dishes; Categories > Salads,Salads without mayonnaise; Arugula salads; Tuna salads; What to cook for dinner; What to cook every day; What to cook for a holiday,Салати без майонезу; Салати з руколою; Салати з тунцем; Що приготувати на вечерю; Що приготувати на кожен день; Що приготувати на свято,"Arugula, Cherry tomatoes, Canned tuna, Feta","I love recipes where minimal effort gives maximum results, and this recipe for a salad with tuna and feta cheese is a good example of exactly that: you open a can of tuna, tear the lettuce leaves by hand, work a little magic — and there it is in front of you, a complete, healthy dish.
+Also try the tuna salad with egg, sunflower seeds and spinach.","1 bunch of salad leaves (80 g)
+1 handful of arugula (20 g)
+170 g canned tuna
+100 g feta cheese
+8-10 cherry tomatoes
+2 tbsp olive oil
+1 tsp lemon juice
+salt and pepper to taste","Wash the greens and cherry tomatoes thoroughly and dry them with a paper towel. Tear the leaves by hand into small pieces, and the arugula can be left whole.
+Cut 8-10 cherry tomatoes in half. Also cut 100 g of feta cheese into medium-sized cubes or simply crumble it by hand.
+Open the can of tuna and drain the liquid. If your tuna is in chunks, mash it lightly with a fork or break it into smaller flakes.
+Place the salad leaves, arugula and cherry tomatoes in a large bowl. Drizzle with 2 tbsp of oil and 1 tsp of lemon juice, lightly salt if desired, and toss. Top the salad with the tuna and feta pieces and serve.","## Which ingredients to choose
+Choose tuna in chunks in its own juice. It is slightly more expensive than flaked tuna in oil, but it is healthier and tastes better.
+The salad leaves can be anything: lettuce, romaine or a mix of different leaves. The main thing is not to forget to wash the greens thoroughly, and also remember that excess moisture will make the salad watery and limp, so don't be lazy about drying the vegetables well. By the way, I also recommend making a tuna salad with Chinese cabbage if you don't like regular greens.
+## What you can add to the salad
+I always support experimentation, so here are a few ideas for how you can adapt the recipe to your own taste and preferences.
+Instead of cherry tomatoes (or in addition to them), it will be interesting to use olives, which will give the salad a more complex and deeper flavor. And if you want to lean even more into the Mediterranean theme, add a little capers to the salad.
+A fresh cucumber or avocado are sure-win options that will add more juiciness and nutritional value to the dish without changing the flavor overall.
+Croutons or toasted pieces of nuts will play the role of crunchy accents, and a little balsamic vinegar or glaze will enrich the flavor of the dressing.
+Arugula can be replaced with baby spinach.
+## How to make feta and tuna salad","## Per 100 grams of the finished dish
+Kilocalories: 143
+Protein: 12.4 g
+Fat: 9.5 g
+Carbohydrates: 3.2 g
+Fiber: 1.3 g
+Sugar: 1.8 g
+Glycemic index: 15",2,15 min,Easy,4.0 / 5 (2 votes),https://klopotenko.com/shvydko-i-smachno-salat-z-fetoyu-ta-tunczem-vid-yevgena-klopotenka/,Feta and Tuna Salad,"A simple yet very tasty and healthy feta and tuna salad recipe, with step-by-step instructions. This is an ideal salad for a light dinner when you have little energy to cook, but still want to treat yourself to a full, healthy meal.",feta and tuna salad,European,"Люблю рецепти, в яких мінімум зусиль дають максимум результату, і цей рецепт салату з тунцем та сиром фета є хорошим прикладом саме такого варіанту: відкрили баночку тунця, порвали руками листя салату, трішки почаклували — і ось перед вами готова, повноцінна та корисна страва.
+Спробуйте також салат з тунцем та яйцем, з додаванням соняшникового насіння та шпинату.","1 пучок листя салату (80 г)
+1 жменя руколи (20 г)
+170 г консервованого тунця
+100 г сиру фета
+8-10 томатів чері
+2 ст. л. оливкової олії
+1 ч. л. лимонного соку
+сіль та перець до смаку","Ретельно помийте та просушіть паперовим рушником зелень і томати чері. Листя порвіть руками на невеликі шматочки, а руколу можна залишити цілою.
+Розріжте навпіл 8-10 томатів чері. Також наріжте 100 г сиру фета кубиками середнього розміру або просто розкришіть його руками.
+Відкрийте банку з тунцем та злийте з нього рідину. Якщо тунець у вас шматочками — злегка розімніть його виделкою або розділіть на дрібніші волокна.
+У велику миску викладіть листя салату, руколу, томати чері. Полийте їх 2 ст. л. олії та 1 ч. л. лимонного соку, за бажанням трішки посоліть та перемішайте. Зверху на салат викладіть шматочки тунця та сиру фета і подавайте.","## Які інгредієнти обрати
+Тунця обирайте у вигляді шматочків у власному соку. Він трішки дорожчий, ніж подрібнений тунець в олії, але є кориснішим та смакує краще.
+Листя салату може бути будь-яким: латук, ромен або мікс різного листя. Головне не забувайте ретельно помити зелень, і також пам’ятайте, що зайва волога зробить салат водянистим та в’ялим, а тому не лінуйтеся ретельно просушувати овочі. До речі, раджу приготувати також салат з тунцем та пекінською капустою, якщо не ви не любите звичайну зелень.
+## Що можна додати до салату
+Я завжди підтримую експерименти, тож ось кілька ідей, як можна допрацювати рецепт під себе та свої уподобання.
+Замість томатів чері (або як доповнення до них) буде цікаво використати оливки, які додадуть салату складнішого та глибшого смаку. А якщо вам хочеться ще більше підтримати тему Середземномор’я, то додайте до салату трішки каперсів.
+Свіжий огірок або авокадо є безпрограшними варіантами, які додадуть страві більше соковитості та поживності, глобально не змінюючи смак.
+Крутони або обсмажені шматочки горіхів зіграють роль хрумких акцентів, а трішки бальзамічного оцту або крему збагатять смак заправки.
+Руколу можна замінит бейбі шпинатом.
+## Як приготувати салат з фетою та тунцем","## На 100 грам готової страви
+Кілокалорії: 143
+Білки: 12.4 г
+Жири: 9.5 г
+Вуглеводи: 3.2 г
+Клітковина: 1.3 г
+Цукор: 1.8 г
+Глікемічний індекс: 15",2,15 хв,Easy,4.0 / 5 (2 голосів),https://klopotenko.com/shvydko-i-smachno-salat-z-fetoyu-ta-tunczem-vid-yevgena-klopotenka/,Салат з фетою та тунцем,"Простий, але дуже смачний та корисний рецепт салату з фетою та тунцем за покроковим рецептом. Це ідеальний салат для легкої вечері, коли у вас обмаль сил готувати, але при цьому хочеться потішити себе повноцінною здоровою стравою.",салат з фетою та тунцем,Європейська
