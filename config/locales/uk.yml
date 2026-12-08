@@ -1,7 +1,12 @@
 uk:
   spree:
+    view_all: "Дивитися всі"
+    explore_taxon: "Перейти до «%{taxon_name}»"
     admin:
       page_builder:
+        social_links:
+          hint: "Залиште поле порожнім, щоб сховати мережу. Можна вказати повне посилання або просто нік."
+          icon_size: "Розмір іконок"
         recipe:
           parts: Частини рецепта
           intro: Вступ
@@ -67,6 +72,8 @@ uk:
       price_low_to_high: Ціна (від низької до високої)
       price_high_to_low: Ціна (від високої до низької)
     storefront:
+      social_links:
+        empty: "Жодну соцмережу не заповнено — у вітрині блок не показується."
       recipe:
         no_recipe: У цього товару ще немає рецепта — у вітрині секція не показується.
         ingredients: Інгредієнти

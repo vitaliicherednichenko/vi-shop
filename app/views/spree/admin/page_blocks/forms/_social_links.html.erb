@@ -1,0 +1,19 @@
+<p class="text-muted form-text mb-3"><%= Spree.t('admin.page_builder.social_links.hint') %></p>
+
+<% Spree::PageBlocks::SocialLinks::NETWORKS.each do |network| %>
+  <div class="form-group">
+    <%= f.label :"preferred_#{network}", Spree::PageBlocks::SocialLinks::LABELS[network] %>
+    <%= f.text_field :"preferred_#{network}",
+                     placeholder: Spree::PageBlocks::SocialLinks::PROFILE_URLS[network] % 'your_handle',
+                     data: { action: 'auto-submit#submit' },
+                     class: 'form-control' %>
+  </div>
+<% end %>
+
+<div class="form-group">
+  <%= f.label :preferred_icon_size, Spree.t('admin.page_builder.social_links.icon_size') %>
+  <%= f.select :preferred_icon_size,
+               Spree::PageBlocks::SocialLinks::ICON_SIZES.keys.map { |size| [size.titleize, size] },
+               {},
+               data: { action: 'auto-submit#submit' }, class: 'form-control custom-select' %>
+</div>

@@ -1,7 +1,12 @@
 ru:
   spree:
+    view_all: "Смотреть все"
+    explore_taxon: "Перейти в «%{taxon_name}»"
     admin:
       page_builder:
+        social_links:
+          hint: "Оставьте поле пустым, чтобы скрыть сеть. Можно указать полную ссылку или просто ник."
+          icon_size: "Размер иконок"
         recipe:
           parts: Части рецепта
           intro: Вступление
@@ -13,6 +18,8 @@ ru:
           topics: Кухня и темы
           tags: Теги
     storefront:
+      social_links:
+        empty: "Ни одна соцсеть не заполнена — в витрине блок не показывается."
       recipe:
         no_recipe: У этого товара ещё нет рецепта — в витрине секция не показывается.
         ingredients: Ингредиенты

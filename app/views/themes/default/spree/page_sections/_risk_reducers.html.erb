@@ -1,52 +1,67 @@
 <% blocks_count = section.blocks.size %>
 
 <div style="<%= section_styles(section) %>;">
-  <% if section.preferred_heading.present? %>
-    <% heading_size = case section.preferred_heading_size
-                      when 'small' then 'text-lg lg:text-xl'
-                      when 'medium' then 'text-xl lg:text-2xl'
-                      when 'large' then 'text-3xl lg:text-4xl'
-                      end %>
-    <h3 class="<%= heading_size %> mb-6 px-8 text-<%= section.preferred_heading_alignment %>">
-      <%= section.preferred_heading %>
-    </h3>
-  <% end %>
+  <div class="page-container">
+    <div class="risk-reducers__steps" data-controller="recipe-steps">
+      <div class="recipe__steps-head">
+        <% if section.preferred_heading.present? %>
+          <% heading_size = case section.preferred_heading_size
+                            when 'small' then 'text-lg lg:text-xl'
+                            when 'medium' then 'text-xl lg:text-2xl'
+                            else 'text-3xl lg:text-4xl'
+                            end %>
+          <h3 class="<%= heading_size %> mb-0 text-<%= section.preferred_heading_alignment %>">
+            <%= section.preferred_heading %>
+          </h3>
+        <% else %>
+          <span></span>
+        <% end %>
 
-  <div class="
-        image-grid grid gap-5 h-auto mx-auto
-        <%= blocks_count == 4 ? 'grid-cols-2 lg:grid-cols-4' : 'grid-cols-1 lg:grid-cols-3' %>
-      " 
-      style="<%= section_styles(section) %>;">
-    <% section.blocks.each do |block| %>
-      <%= page_builder_link_to(block.link, title: block.link&.label,  target: (block.link&.open_in_new_tab ? '_blank' : nil)) do %>
-        <div class="h-auto flex flex-col items-center">
-          <%= page_block_image_tag(block, width: 320, class: "h-20 object-contain") %>
-  
-          <div class="flex flex-col items-<%= block.preferred_text_align %> justify-<%= block.preferred_vertical_align %> p-8">
-            <% if block.preferred_title.present? %>
-              <% title_size = case block.preferred_title_font_size 
-                                when 'small' then 'text-base'
-                                when 'medium' then 'text-lg'
-                                when 'large' then 'text-xl'
-                                end %>
-              <h4 class="<%= title_size %>">
-                <%= block.preferred_title %>
-              </h4>
-            <% end %>
-
-            <% if block.preferred_text.present? %>
-              <% text_size = case block.preferred_text_font_size 
-                                when 'small' then 'text-base'
-                                when 'medium' then 'text-lg'
-                                when 'large' then 'text-xl'
-                                end %>
-              <p class="<%= text_size %>">
-                <%= block.preferred_text %>
-              </p>
-            <% end %>
+        <% if blocks_count > 1 %>
+          <div class="recipe__steps-nav">
+            <button type="button" data-action="recipe-steps#previous" data-recipe-steps-target="prev"
+                    aria-label="<%= Spree.t('storefront.recipe.previous_step') %>">
+              <span aria-hidden="true">&#8592;</span>
+            </button>
+            <button type="button" data-action="recipe-steps#next" data-recipe-steps-target="next"
+                    aria-label="<%= Spree.t('storefront.recipe.next_step') %>">
+              <span aria-hidden="true">&#8594;</span>
+            </button>
           </div>
-        </div>
-      <% end %>  
-    <% end %>
+        <% end %>
+      </div>
+
+      <ol class="recipe__steps-track" data-recipe-steps-target="track">
+        <% section.blocks.each_with_index do |block, index| %>
+          <li class="recipe__step-card" data-recipe-steps-target="card" <%= block_attributes(block, allowed_styles: ['text-align']) %>>
+            <%= page_builder_link_to(block.link, title: block.link&.label, target: (block.link&.open_in_new_tab ? '_blank' : nil)) do %>
+              <% image = page_block_image_tag(block, width: 640, class: "w-full h-full object-cover") %>
+              <% if image.present? %>
+                <div class="risk-reducers__step-media"><%= image %></div>
+              <% end %>
+
+              <div class="recipe__step-card-body">
+                <span class="recipe__step-badge"><%= format('%02d', index + 1) %></span>
+
+                <% if block.preferred_title.present? %>
+                  <% title_size = case block.preferred_title_font_size
+                                  when 'small' then 'text-base'
+                                  when 'medium' then 'text-lg'
+                                  when 'large' then 'text-xl'
+                                  end %>
+                  <h4 class="<%= title_size %> font-medium mb-2">
+                    <%= block.preferred_title %>
+                  </h4>
+                <% end %>
+
+                <% if block.preferred_text.present? %>
+                  <p><%= block.preferred_text %></p>
+                <% end %>
+              </div>
+            <% end %>
+          </li>
+        <% end %>
+      </ol>
+    </div>
   </div>
 </div>

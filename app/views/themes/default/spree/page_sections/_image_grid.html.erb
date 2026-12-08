@@ -30,10 +30,6 @@
                                               navigation: {
                                                 nextEl: ".swiper-button-next",
                                                 prevEl: ".swiper-button-prev"
-                                              },
-                                              pagination: {
-                                                el: ".swiper-pagination",
-                                                type: "fraction"
                                               }
                                             }.to_json) %>'>
     <div class="swiper-wrapper">
@@ -90,11 +86,6 @@
     </div>
 
     <% if blocks_count > 1 %>
-      <div class="image-grid-slider__hud absolute bottom-6 left-6 lg:left-16 z-20 flex items-center gap-3 pointer-events-none">
-        <span class="image-grid-slider__orb" aria-hidden="true"></span>
-        <div class="swiper-pagination image-grid-slider__counter"></div>
-      </div>
-
       <button class="swiper-button-prev !text-gray-700 after:!text-[16px] after:!font-light absolute p-2 bg-white rounded-full z-10 left-0 ml-2 lg:ml-4 size-14 top-1/2 -translate-y-1/2">
         <%= render 'spree/shared/icons/chevron' %>
       </button>

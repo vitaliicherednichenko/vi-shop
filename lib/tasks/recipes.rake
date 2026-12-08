@@ -2,13 +2,14 @@
 
 namespace :vi do
   namespace :recipes do
-    desc 'Import scraped recipes as products (PATH=../scraper/data LIMIT=10 CATEGORIES=deserty,salati SKIP_IMAGES=1)'
+    desc 'Import scraped recipes as products (PATH=../scraper/data LIMIT=10 CATEGORIES=deserty,salati SKIP_IMAGES=1 STATUS=draft)'
     task import: :environment do
       result = ScraperRecipeImporter.new(
         ENV['PATH_TO_RECIPES'].presence || ENV['RECIPES_PATH'].presence,
         limit: ENV['LIMIT'].presence,
         categories: ENV['CATEGORIES'].to_s.split(','),
-        attach_images: ENV['SKIP_IMAGES'].blank?
+        attach_images: ENV['SKIP_IMAGES'].blank?,
+        status: ENV['STATUS'].presence
       ).call
 
       puts result.summary

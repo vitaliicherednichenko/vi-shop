@@ -23,6 +23,10 @@
           <div class='text-sm lg:text-base' <%= block_attributes(block) %>>
             <%= block.text.body %>
           </div>
+        <% when 'Spree::PageBlocks::SocialLinks' %>
+          <div <%= block_attributes(block) %>>
+            <%= render 'spree/shared/social_links', block: block %>
+          </div>
         <% when 'Spree::PageBlocks::NewsletterForm' %>
           <%= form_for :newsletter, url: spree.newsletter_subscribers_path do |f| %>
             <div class="flex items-center flex-col md:flex-row w-full <%= block_css_classes(block) %>" <%= block_attributes(block) %>>

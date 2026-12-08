@@ -2186,6 +2186,42 @@ body:has(.currency-and-locale-modal:not(.hidden)) .page-contents {
   @apply text-sm leading-6;
 }
 
+.social-links__item {
+  width: calc(var(--social-icon-size, 28px) * 1.75);
+  height: calc(var(--social-icon-size, 28px) * 1.75);
+  border: 1px solid var(--border-default-color);
+  color: inherit;
+
+  @apply inline-flex items-center justify-center rounded-full transition;
+}
+
+.social-links__item:hover {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--background);
+}
+
+.social-links__item svg {
+  width: var(--social-icon-size, 28px);
+  height: var(--social-icon-size, 28px);
+
+  @apply block;
+}
+
+.risk-reducers__steps .recipe__step-card > a {
+  @apply block h-full;
+
+  color: inherit;
+}
+
+.risk-reducers__step-media {
+  @apply w-full overflow-hidden;
+}
+
+.risk-reducers__steps .recipe__step-card p {
+  @apply text-sm leading-6;
+}
+
 .recipe__tags-label {
   background-color: var(--recipe-accent);
   color: var(--recipe-accent-text);

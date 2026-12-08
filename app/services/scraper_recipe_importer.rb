@@ -19,12 +19,14 @@ class ScraperRecipeImporter
   }.freeze
   MAIN_IMAGE_ALT = 'main'
 
-  def initialize(root = nil, store: nil, limit: nil, categories: nil, attach_images: true)
+  def initialize(root = nil, store: nil, limit: nil, categories: nil, attach_images: true, status: nil)
     @root = Pathname.new(File.expand_path(root.presence || ENV.fetch('RECIPES_PATH', DEFAULT_ROOT), Rails.root))
     @store = store || Spree::Store.default
     @limit = limit&.to_i
     @categories = Array(categories).map(&:to_s).presence
     @attach_images = attach_images
+    @status = status.presence || 'active'
+    raise ArgumentError, "Unknown status: #{@status}" unless Spree::Product::STATUSES.include?(@status)
   end
 
   def self.call(...) = new(...).call
@@ -113,7 +115,7 @@ class ScraperRecipeImporter
 
     product.public_metadata = (product.public_metadata || {}).merge(SOURCE_URL_KEY => base['url'])
     product.store = @store if product.store_id.nil?
-    product.status = 'active' if product.new_record?
+    product.status = @status if product.new_record?
     product.tag_list = Array(base['tags']).map { |tag| tag.to_s.delete_prefix('#').strip }.reject(&:blank?) if product.respond_to?(:tag_list=)
 
     before != [product.public_metadata, translations_snapshot(product)]

@@ -1,5 +1,7 @@
 en:
   spree:
+    view_all: "View all"
+    explore_taxon: "Explore %{taxon_name}"
     admin:
       products:
         video:
@@ -8,6 +10,9 @@ en:
           url_help: Enter a YouTube, Vimeo, or TikTok URL to display a video on the product page
           preview: Preview
       page_builder:
+        social_links:
+          hint: "Leave a network blank to hide it. A full URL or a bare handle both work."
+          icon_size: "Icon size"
         recipe:
           parts: Recipe parts
           intro: Intro
@@ -83,6 +88,8 @@ en:
       youtube_shorts_slider:
         heading_default: YouTube Shorts
     storefront:
+      social_links:
+        empty: "No social networks filled in yet — nothing is shown on the storefront."
       recipe:
         no_recipe: This product has no recipe yet — the section stays hidden on the storefront.
         ingredients: Ingredients

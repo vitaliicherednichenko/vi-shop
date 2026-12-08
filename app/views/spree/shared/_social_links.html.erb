@@ -1,0 +1,19 @@
+<% profiles = block.profiles %>
+<% if profiles.any? %>
+  <% size = block.icon_size_px %>
+  <div class="social-links flex flex-wrap items-center gap-3 justify-<%= block.preferred_text_alignment == 'center' ? 'center' : (block.preferred_text_alignment == 'right' ? 'end' : 'start') %>">
+    <% profiles.each do |network, label, url| %>
+      <%= link_to url,
+                  target: '_blank',
+                  rel: 'noopener noreferrer',
+                  title: label,
+                  class: 'social-links__item',
+                  style: "--social-icon-size: #{size}px" do %>
+        <%= render "spree/shared/icons/#{network}" %>
+        <span class="sr-only"><%= label %></span>
+      <% end %>
+    <% end %>
+  </div>
+<% elsif page_builder_enabled? %>
+  <p class="text-sm opacity-60"><%= Spree.t('storefront.social_links.empty') %></p>
+<% end %>

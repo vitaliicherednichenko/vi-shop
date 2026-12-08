@@ -1,7 +1,12 @@
 es:
   spree:
+    view_all: "Ver todo"
+    explore_taxon: "Explorar «%{taxon_name}»"
     admin:
       page_builder:
+        social_links:
+          hint: "Deja el campo vacío para ocultar la red. Puedes poner la URL completa o solo el usuario."
+          icon_size: "Tamaño de los iconos"
         recipe:
           parts: Partes de la receta
           intro: Introducción
@@ -13,6 +18,8 @@ es:
           topics: Cocina y temas
           tags: Etiquetas
     storefront:
+      social_links:
+        empty: "Aún no hay redes sociales rellenadas — el bloque no se muestra en la tienda."
       recipe:
         no_recipe: "Este producto todavía no tiene receta: la sección no se muestra en la tienda."
         ingredients: Ingredientes
