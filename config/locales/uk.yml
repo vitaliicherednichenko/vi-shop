@@ -1,5 +1,7 @@
 uk:
   spree:
+    toggle_menu: "Меню"
+    top_suggestions: "Популярні запити"
     view_all: "Дивитися всі"
     explore_taxon: "Перейти до «%{taxon_name}»"
     admin:
@@ -72,6 +74,9 @@ uk:
       price_low_to_high: Ціна (від низької до високої)
       price_high_to_low: Ціна (від високої до низької)
     storefront:
+      made_with_love: "Зроблено з ❤ —"
+      cart:
+        items_in_cart: "Товарів у кошику"
       social_links:
         empty: "Жодну соцмережу не заповнено — у вітрині блок не показується."
       recipe:

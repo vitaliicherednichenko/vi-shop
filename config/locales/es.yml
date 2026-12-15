@@ -1,5 +1,7 @@
 es:
   spree:
+    toggle_menu: "Menú"
+    top_suggestions: "Sugerencias principales"
     view_all: "Ver todo"
     explore_taxon: "Explorar «%{taxon_name}»"
     admin:
@@ -18,6 +20,9 @@ es:
           topics: Cocina y temas
           tags: Etiquetas
     storefront:
+      made_with_love: "Hecho con ❤ por"
+      cart:
+        items_in_cart: "Artículos en el carrito"
       social_links:
         empty: "Aún no hay redes sociales rellenadas — el bloque no se muestra en la tienda."
       recipe:

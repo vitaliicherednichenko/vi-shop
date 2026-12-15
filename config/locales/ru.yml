@@ -1,6 +1,9 @@
 ru:
   spree:
+    toggle_menu: "Меню"
+    top_suggestions: "Популярные запросы"
     view_all: "Смотреть все"
+    follow_us: "Мы в соцсетях"
     explore_taxon: "Перейти в «%{taxon_name}»"
     admin:
       page_builder:
@@ -18,6 +21,9 @@ ru:
           topics: Кухня и темы
           tags: Теги
     storefront:
+      made_with_love: "Сделано с ❤ —"
+      cart:
+        items_in_cart: "Товаров в корзине"
       social_links:
         empty: "Ни одна соцсеть не заполнена — в витрине блок не показывается."
       recipe:

@@ -88,6 +88,7 @@ en:
       youtube_shorts_slider:
         heading_default: YouTube Shorts
     storefront:
+      made_with_love: "Made with ❤ by"
       social_links:
         empty: "No social networks filled in yet — nothing is shown on the storefront."
       recipe:

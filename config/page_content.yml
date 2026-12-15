@@ -1,0 +1,391 @@
+# Translations for page builder content (sections, blocks, link labels).
+#
+# Keyed by the source string stored in the page builder, which is Russian here.
+# A string missing from this file, or missing the locale asked for, is shown as
+# stored — so an untranslated phrase degrades to Russian rather than to blank.
+#
+# Read by Spree::PageContentTranslations; see that class for how it is applied.
+# This file must stay out of config/locales: I18n would read its top-level keys
+# as locale codes and break boot.
+# Only the storefront is translated, so the admin keeps editing the source text.
+# Changing the Russian text in the admin means changing the key here too.
+
+# ---------------------------------------------------------------- layout
+"Больше 200 домашних рецептов — с пошаговыми фото, временем и расчётом калорий":
+  en: "Over 200 home recipes — with step-by-step photos, timings and calorie counts"
+  uk: "Понад 200 домашніх рецептів — з покроковими фото, часом і розрахунком калорій"
+  es: "Más de 200 recetas caseras: con fotos paso a paso, tiempos y cálculo de calorías"
+"Подпишитесь, чтобы не пропускать новые рецепты":
+  en: "Subscribe so you never miss a new recipe"
+  uk: "Підпишіться, щоб не пропускати нові рецепти"
+  es: "Suscríbete para no perderte ninguna receta"
+"Подписаться":
+  en: "Subscribe"
+  uk: "Підписатися"
+  es: "Suscribirse"
+"Ваш email":
+  en: "Your email"
+  uk: "Ваш email"
+  es: "Tu correo"
+
+# ---------------------------------------------------------------- footer
+"Рецепты":
+  en: "Recipes"
+  uk: "Рецепти"
+  es: "Recetas"
+"Все рецепты":
+  en: "All recipes"
+  uk: "Усі рецепти"
+  es: "Todas las recetas"
+"Аккаунт":
+  en: "Account"
+  uk: "Акаунт"
+  es: "Cuenta"
+"Мой аккаунт":
+  en: "My account"
+  uk: "Мій акаунт"
+  es: "Mi cuenta"
+"Избранное":
+  en: "Favorites"
+  uk: "Обране"
+  es: "Favoritos"
+"О проекте":
+  en: "About"
+  uk: "Про проєкт"
+  es: "Sobre el proyecto"
+"Информация":
+  en: "Information"
+  uk: "Інформація"
+  es: "Información"
+"Условия использования":
+  en: "Terms of service"
+  uk: "Умови використання"
+  es: "Términos del servicio"
+"Политика конфиденциальности":
+  en: "Privacy policy"
+  uk: "Політика конфіденційності"
+  es: "Política de privacidad"
+
+# ------------------------------------------------------------ navigation
+"Основные блюда":
+  en: "Main courses"
+  uk: "Основні страви"
+  es: "Platos principales"
+"Первые блюда":
+  en: "Soups and first courses"
+  uk: "Перші страви"
+  es: "Sopas y primeros"
+"Мясные блюда":
+  en: "Meat dishes"
+  uk: "М'ясні страви"
+  es: "Platos de carne"
+"Рыба":
+  en: "Fish"
+  uk: "Риба"
+  es: "Pescado"
+"Гарниры":
+  en: "Side dishes"
+  uk: "Гарніри"
+  es: "Guarniciones"
+"Вегетарианские":
+  en: "Vegetarian"
+  uk: "Вегетаріанські"
+  es: "Vegetarianas"
+"Закуски и салаты":
+  en: "Starters and salads"
+  uk: "Закуски та салати"
+  es: "Entrantes y ensaladas"
+"Закуски":
+  en: "Starters"
+  uk: "Закуски"
+  es: "Entrantes"
+"Холодные закуски":
+  en: "Cold starters"
+  uk: "Холодні закуски"
+  es: "Entrantes fríos"
+"Горячие закуски":
+  en: "Hot starters"
+  uk: "Гарячі закуски"
+  es: "Entrantes calientes"
+"Салаты":
+  en: "Salads"
+  uk: "Салати"
+  es: "Ensaladas"
+"Бутерброды":
+  en: "Sandwiches"
+  uk: "Бутерброди"
+  es: "Bocadillos"
+"Выпечка и десерты":
+  en: "Baking and desserts"
+  uk: "Випічка та десерти"
+  es: "Repostería y postres"
+"Выпечка":
+  en: "Baking"
+  uk: "Випічка"
+  es: "Repostería"
+"Десерты":
+  en: "Desserts"
+  uk: "Десерти"
+  es: "Postres"
+"Торты":
+  en: "Cakes"
+  uk: "Торти"
+  es: "Tartas"
+"Сладкие блюда":
+  en: "Sweet dishes"
+  uk: "Солодкі страви"
+  es: "Platos dulces"
+"Заготовки":
+  en: "Preserves"
+  uk: "Заготовки"
+  es: "Conservas"
+"Заготовки на зиму":
+  en: "Winter preserves"
+  uk: "Заготовки на зиму"
+  es: "Conservas para el invierno"
+"Варенье":
+  en: "Fruit preserves"
+  uk: "Варення"
+  es: "Mermelada"
+"Джемы":
+  en: "Jams"
+  uk: "Джеми"
+  es: "Confituras"
+"Напитки и коктейли":
+  en: "Drinks and cocktails"
+  uk: "Напої та коктейлі"
+  es: "Bebidas y cócteles"
+"Праздники":
+  en: "Holidays"
+  uk: "Свята"
+  es: "Fiestas"
+"Рождественское меню":
+  en: "Christmas menu"
+  uk: "Різдвяне меню"
+  es: "Menú de Navidad"
+"Закуски на Новый год":
+  en: "New Year starters"
+  uk: "Закуски на Новий рік"
+  es: "Entrantes de Nochevieja"
+"Новогодняя выпечка":
+  en: "New Year baking"
+  uk: "Новорічна випічка"
+  es: "Repostería de Nochevieja"
+"Пасхальное меню":
+  en: "Easter menu"
+  uk: "Великоднє меню"
+  es: "Menú de Pascua"
+"Блог":
+  en: "Blog"
+  uk: "Блог"
+  es: "Blog"
+
+# ------------------------------------------------------------- hero slider
+"Морковный торт":
+  en: "Carrot cake"
+  uk: "Морквяний торт"
+  es: "Tarta de zanahoria"
+"Влажный бисквит на моркови со сливочным кремом — получается с первого раза.":
+  en: "A moist carrot sponge under cream cheese frosting — it works the first time."
+  uk: "Вологий морквяний бісквіт із вершковим кремом — вдається з першого разу."
+  es: "Un bizcocho de zanahoria jugoso con crema de queso: sale bien a la primera."
+"Все десерты":
+  en: "All desserts"
+  uk: "Усі десерти"
+  es: "Todos los postres"
+"Галета с томатами и моцареллой":
+  en: "Tomato and mozzarella galette"
+  uk: "Галета з томатами та моцарелою"
+  es: "Galette de tomate y mozzarella"
+"Открытый пирог на одном противне — ужин за сорок минут.":
+  en: "An open pie on a single tray — dinner in forty minutes."
+  uk: "Відкритий пиріг на одному деку — вечеря за сорок хвилин."
+  es: "Una tarta abierta en una sola bandeja: cena en cuarenta minutos."
+"Вся выпечка":
+  en: "All baking"
+  uk: "Уся випічка"
+  es: "Toda la repostería"
+"Куриные котлеты в духовке":
+  en: "Baked chicken patties"
+  uk: "Курячі котлети в духовці"
+  es: "Hamburguesas de pollo al horno"
+"Без сковороды и лишнего масла, зато с хрустящей корочкой.":
+  en: "No frying pan, no extra oil — and still a crisp crust."
+  uk: "Без сковороди та зайвої олії, зате з хрусткою скоринкою."
+  es: "Sin sartén ni aceite de más, y con una costra crujiente."
+"Все мясные блюда":
+  en: "All meat dishes"
+  uk: "Усі м'ясні страви"
+  es: "Todos los platos de carne"
+"Салат с фетой и тунцом":
+  en: "Feta and tuna salad"
+  uk: "Салат із фетою та тунцем"
+  es: "Ensalada de feta y atún"
+"Пять ингредиентов и ни одной включённой конфорки.":
+  en: "Five ingredients and not a single burner switched on."
+  uk: "П'ять інгредієнтів і жодної увімкненої конфорки."
+  es: "Cinco ingredientes y ni un fuego encendido."
+"Все салаты":
+  en: "All salads"
+  uk: "Усі салати"
+  es: "Todas las ensaladas"
+
+# ------------------------------------------------------- categories block
+"Рецепты по категориям":
+  en: "Recipes by category"
+  uk: "Рецепти за категоріями"
+  es: "Recetas por categoría"
+"Больше двухсот рецептов, разложенных по тому, что вы собираетесь готовить.":
+  en: "More than two hundred recipes, sorted by what you are about to cook."
+  uk: "Понад двісті рецептів, розкладених за тим, що ви збираєтеся готувати."
+  es: "Más de doscientas recetas, ordenadas por lo que vas a cocinar."
+"59 рецептов":
+  en: "59 recipes"
+  uk: "59 рецептів"
+  es: "59 recetas"
+"44 рецепта":
+  en: "44 recipes"
+  uk: "44 рецепти"
+  es: "44 recetas"
+"40 рецептов":
+  en: "40 recipes"
+  uk: "40 рецептів"
+  es: "40 recetas"
+"38 рецептов":
+  en: "38 recipes"
+  uk: "38 рецептів"
+  es: "38 recetas"
+"32 рецепта":
+  en: "32 recipes"
+  uk: "32 рецепти"
+  es: "32 recetas"
+"28 рецептов":
+  en: "28 recipes"
+  uk: "28 рецептів"
+  es: "28 recetas"
+"24 рецепта":
+  en: "24 recipes"
+  uk: "24 рецепти"
+  es: "24 recetas"
+"15 рецептов":
+  en: "15 recipes"
+  uk: "15 рецептів"
+  es: "15 recetas"
+"13 рецептов":
+  en: "13 recipes"
+  uk: "13 рецептів"
+  es: "13 recetas"
+"12 рецептов":
+  en: "12 recipes"
+  uk: "12 рецептів"
+  es: "12 recetas"
+"11 рецептов":
+  en: "11 recipes"
+  uk: "11 рецептів"
+  es: "11 recetas"
+
+# -------------------------------------------------------------- about block
+"Готовим по-домашнему":
+  en: "Cooking the way it is done at home"
+  uk: "Готуємо по-домашньому"
+  es: "Cocina casera de verdad"
+"Здесь собраны рецепты, которые действительно готовят дома: без редких ингредиентов, профессиональной техники и десяти кастрюль. У каждого рецепта — список продуктов, время приготовления, пошаговые фотографии и расчёт пищевой ценности.":
+  en: "These are the recipes people actually cook at home: no rare ingredients, no professional equipment, no ten saucepans. Every recipe comes with its shopping list, cooking time, step-by-step photos and nutrition figures."
+  uk: "Тут зібрані рецепти, які справді готують удома: без рідкісних інгредієнтів, професійної техніки та десяти каструль. У кожного рецепта — список продуктів, час приготування, покрокові фотографії та розрахунок харчової цінності."
+  es: "Aquí están las recetas que de verdad se cocinan en casa: sin ingredientes raros, sin equipo profesional y sin diez cazuelas. Cada receta trae su lista de la compra, el tiempo de preparación, fotos paso a paso y el cálculo nutricional."
+
+# ----------------------------------------------------------- seasonal block
+"Новогоднее и рождественское меню":
+  en: "New Year and Christmas menu"
+  uk: "Новорічне та різдвяне меню"
+  es: "Menú de Navidad y Nochevieja"
+"Что поставить на стол 31 декабря и 7 января — закуски, горячее и десерты, собранные по подборкам.":
+  en: "What to put on the table on 31 December and 7 January — starters, mains and desserts, gathered into selections."
+  uk: "Що поставити на стіл 31 грудня та 7 січня — закуски, гаряче й десерти, зібрані в добірки."
+  es: "Qué poner en la mesa el 31 de diciembre y el 7 de enero: entrantes, platos principales y postres, reunidos en selecciones."
+"Новогоднее меню":
+  en: "New Year menu"
+  uk: "Новорічне меню"
+  es: "Menú de Nochevieja"
+"18 рецептов: закуски, горячее и десерты на 31 декабря.":
+  en: "18 recipes: starters, mains and desserts for 31 December."
+  uk: "18 рецептів: закуски, гаряче й десерти на 31 грудня."
+  es: "18 recetas: entrantes, platos principales y postres para el 31 de diciembre."
+"Смотреть подборку":
+  en: "View the selection"
+  uk: "Дивитися добірку"
+  es: "Ver la selección"
+"10 рецептов, которые готовятся заранее.":
+  en: "10 recipes you can make ahead."
+  uk: "10 рецептів, які готуються заздалегідь."
+  es: "10 recetas que se preparan con antelación."
+"10 рецептов к сочельнику и Рождеству.":
+  en: "10 recipes for Christmas Eve and Christmas Day."
+  uk: "10 рецептів до Святвечора та Різдва."
+  es: "10 recetas para Nochebuena y Navidad."
+"Три рецепта к чаю на праздничные каникулы.":
+  en: "Three recipes to go with tea over the holidays."
+  uk: "Три рецепти до чаю на святкові канікули."
+  es: "Tres recetas para acompañar el té durante las fiestas."
+
+# ------------------------------------------------------------ video block
+"Видео":
+  en: "Video"
+  uk: "Відео"
+  es: "Vídeo"
+"Испанский рынок выходного дня — что на нём можно найти":
+  en: "A Spanish weekend market — what you can find there"
+  uk: "Іспанський ринок вихідного дня — що на ньому можна знайти"
+  es: "Un mercadillo español de fin de semana: qué se puede encontrar"
+
+# ---------------------------------------------------------- benefits block
+"Почему по этим рецептам удобно готовить":
+  en: "Why these recipes are easy to cook from"
+  uk: "Чому за цими рецептами зручно готувати"
+  es: "Por qué estas recetas son fáciles de seguir"
+"Пошаговые фотографии":
+  en: "Step-by-step photos"
+  uk: "Покрокові фотографії"
+  es: "Fotos paso a paso"
+"Каждый этап показан, а не описан одной строкой.":
+  en: "Every stage is shown, not squeezed into one line of text."
+  uk: "Кожен етап показано, а не описано одним рядком."
+  es: "Cada paso se muestra, no se resume en una línea."
+"Время и порции":
+  en: "Time and servings"
+  uk: "Час і порції"
+  es: "Tiempo y raciones"
+"Сразу видно, сколько готовить и на сколько человек.":
+  en: "You can see at a glance how long it takes and how many it feeds."
+  uk: "Одразу видно, скільки готувати та на скількох людей."
+  es: "Se ve de un vistazo cuánto se tarda y para cuántas personas es."
+"Продукты из магазина":
+  en: "Everyday ingredients"
+  uk: "Продукти з магазину"
+  es: "Ingredientes de supermercado"
+"Без редких ингредиентов и специальной техники.":
+  en: "No rare ingredients and no special equipment."
+  uk: "Без рідкісних інгредієнтів і спеціальної техніки."
+  es: "Sin ingredientes raros ni equipo especial."
+"Калории и БЖУ":
+  en: "Calories and macros"
+  uk: "Калорії та БЖВ"
+  es: "Calorías y macros"
+"Пищевая ценность посчитана для каждого рецепта.":
+  en: "Nutrition is worked out for every recipe."
+  uk: "Харчову цінність пораховано для кожного рецепта."
+  es: "El valor nutricional está calculado para cada receta."
+
+# ---------------------------------------------------------- closing banner
+"Не знаете, что приготовить сегодня?":
+  en: "Not sure what to cook today?"
+  uk: "Не знаєте, що приготувати сьогодні?"
+  es: "¿No sabes qué cocinar hoy?"
+"Откройте каталог и выберите рецепт по категории, времени или поводу.":
+  en: "Open the catalogue and pick a recipe by category, time or occasion."
+  uk: "Відкрийте каталог і виберіть рецепт за категорією, часом або приводом."
+  es: "Abre el catálogo y elige una receta por categoría, tiempo u ocasión."
+"Открыть все рецепты":
+  en: "Browse all recipes"
+  uk: "Відкрити всі рецепти"
+  es: "Ver todas las recetas"
