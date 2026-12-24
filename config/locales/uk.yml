@@ -11,11 +11,9 @@ uk:
           icon_size: "Розмір іконок"
         recipe:
           parts: Частини рецепта
-          intro: Вступ
           meta: Час / порції / складність
           ingredients: Інгредієнти
           steps: Покроково
-          tips: Поради та нотатки
           nutrition: Харчова цінність
           topics: Кухня та теми
           tags: Теги

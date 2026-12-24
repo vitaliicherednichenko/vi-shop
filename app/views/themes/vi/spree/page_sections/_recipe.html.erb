@@ -22,14 +22,6 @@
         </h2>
       <% end %>
 
-      <% if section.preferred_show_intro && recipe['intro'].present? %>
-        <div class="recipe__intro space-y-4">
-          <% Array(recipe['intro']).each do |paragraph| %>
-            <p><%= paragraph %></p>
-          <% end %>
-        </div>
-      <% end %>
-
       <% meta_items = section.preferred_show_meta ? recipe_meta_items(recipe) : [] %>
       <% if meta_items.any? %>
         <dl class="recipe__meta">
@@ -93,22 +85,6 @@
               </li>
             <% end %>
           </ol>
-        </div>
-      <% end %>
-
-      <% if section.preferred_show_tips && recipe['sections'].present? %>
-        <div class="recipe__tips mt-12 recipe__panel space-y-6">
-          <%# NOTE: `section` is the page section here, so the recipe's own blocks are `tip`. %>
-          <% Array(recipe['sections']).each do |tip| %>
-            <div>
-              <% if tip['heading'].present? %>
-                <h2 class="text-lg font-bold mb-2"><%= tip['heading'] %></h2>
-              <% end %>
-              <% Array(tip['text']).each do |paragraph| %>
-                <p class="mb-3 last:mb-0"><%= paragraph %></p>
-              <% end %>
-            </div>
-          <% end %>
         </div>
       <% end %>
 

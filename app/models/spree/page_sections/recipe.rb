@@ -11,11 +11,9 @@ module Spree
       preference :heading_size, :string, default: 'large'
       preference :heading_alignment, :string, default: 'left'
 
-      preference :show_intro, :boolean, default: true
       preference :show_meta, :boolean, default: true
       preference :show_ingredients, :boolean, default: true
       preference :show_steps, :boolean, default: true
-      preference :show_tips, :boolean, default: true
       preference :show_nutrition, :boolean, default: true
       preference :show_topics, :boolean, default: true
       preference :show_tags, :boolean, default: true

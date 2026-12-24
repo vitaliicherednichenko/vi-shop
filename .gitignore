@@ -60,3 +60,4 @@ handoff.md
 # JetBrains IDE project files
 .idea/
 
+/clear_data/

@@ -101,7 +101,7 @@ class ScraperRecipeImporter
 
     documents.each do |locale, document|
       title = Recipes::Payload.presence(document['title']) || Recipes::Payload.presence(document['seo_title'])
-      description = Recipes::Payload.presence(document['seo_description']) || Array(document['intro']).first
+      description = Recipes::Payload.presence(document['seo_description'])
       Mobility.with_locale(locale) do
         product.name = title if title.present?
         product.description = description if description.present?

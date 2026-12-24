@@ -15,11 +15,9 @@ en:
           icon_size: "Icon size"
         recipe:
           parts: Recipe parts
-          intro: Intro
           meta: Time / servings / difficulty
           ingredients: Ingredients
           steps: Step-by-step
-          tips: Tips and notes
           nutrition: Nutrition facts
           topics: Cuisine and topics
           tags: Tags

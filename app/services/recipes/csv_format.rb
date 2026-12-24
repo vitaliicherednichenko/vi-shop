@@ -2,7 +2,7 @@
 
 module Recipes
   module CSVFormat
-    LIST_KEYS = %i[intro ingredients steps tips nutrition].freeze
+    LIST_KEYS = %i[ingredients steps nutrition].freeze
     SCALAR_KEYS = %i[servings cooking_time difficulty rating source_url seo_title seo_description seo_keywords].freeze
     INLINE_LIST_KEYS = %i[cuisine].freeze
     KEYS = (LIST_KEYS + SCALAR_KEYS + INLINE_LIST_KEYS).freeze
@@ -14,13 +14,11 @@ module Recipes
 
     def parse(attrs)
       recipe = Payload.compact(
-        'intro' => lines(attrs[:intro]),
         'servings' => Payload.presence(attrs[:servings]),
         'cooking_time' => Payload.presence(attrs[:cooking_time]),
         'difficulty' => Payload.presence(attrs[:difficulty]),
         'ingredient_groups' => parse_groups(attrs[:ingredients]) { |items| { 'items' => items } },
         'steps' => parse_steps(attrs[:steps]),
-        'sections' => parse_groups(attrs[:tips], keep_title_only: true) { |text| { 'text' => text } },
         'nutrition' => parse_nutrition(attrs[:nutrition]),
         'rating' => Payload.presence(attrs[:rating]),
         'cuisine' => inline_list(attrs[:cuisine]),
@@ -35,13 +33,11 @@ module Recipes
     def dump(recipe)
       recipe = recipe.to_h.stringify_keys
       {
-        intro: Array(recipe['intro']).join("\n"),
         servings: recipe['servings'],
         cooking_time: recipe['cooking_time'],
         difficulty: recipe['difficulty'],
         ingredients: dump_groups(recipe['ingredient_groups'], 'group', 'items'),
         steps: dump_steps(recipe['steps']),
-        tips: dump_groups(recipe['sections'], 'heading', 'text'),
         nutrition: dump_nutrition(recipe['nutrition']),
         rating: recipe['rating'],
         cuisine: Array(recipe['cuisine']).join(', '),
@@ -52,7 +48,7 @@ module Recipes
       }
     end
 
-    def parse_groups(value, keep_title_only: false)
+    def parse_groups(value)
       groups = []
       lines(value).each do |line|
         if line.start_with?(GROUP_PREFIX)
@@ -64,7 +60,7 @@ module Recipes
       end
 
       groups.filter_map do |group|
-        next if group['items'].empty? && !(keep_title_only && group['title'].present?)
+        next if group['items'].empty?
 
         title = group['title']
         body = yield(group['items'])

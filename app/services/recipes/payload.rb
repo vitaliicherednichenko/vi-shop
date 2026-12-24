@@ -3,7 +3,7 @@
 module Recipes
   module Payload
     KEYS = %w[
-      intro servings cooking_time difficulty ingredient_groups steps sections
+      servings cooking_time difficulty ingredient_groups steps
       nutrition rating cuisine source_url
       seo_title seo_description seo_keywords
     ].freeze
@@ -14,13 +14,11 @@ module Recipes
 
     def from_scraper(json)
       compact(
-        'intro' => text_list(json['intro']),
         'servings' => presence(json['servings']),
         'cooking_time' => presence(json['cooking_time']),
         'difficulty' => presence(json['difficulty']),
         'ingredient_groups' => ingredient_groups(json['ingredient_groups']),
         'steps' => steps(json['steps']),
-        'sections' => sections(json['sections']),
         'nutrition' => nutrition(json['nutrition']),
         'rating' => presence(json['rating']),
         'cuisine' => text_list(json['cuisine']),
@@ -53,16 +51,6 @@ module Recipes
           'image_alt' => (Array(step['images']).any? ? STEP_IMAGE_ALT.call(number) : nil),
           'image_url' => presence(step['image_url'])
         )
-      end
-    end
-
-    def sections(sections)
-      Array(sections).filter_map do |section|
-        text = text_list(section['text'])
-        heading = presence(section['heading'])
-        next if text.empty? && heading.blank?
-
-        compact('heading' => heading, 'text' => text)
       end
     end
 

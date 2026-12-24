@@ -11,11 +11,9 @@ es:
           icon_size: "Tamaño de los iconos"
         recipe:
           parts: Partes de la receta
-          intro: Introducción
           meta: Tiempo / porciones / dificultad
           ingredients: Ingredientes
           steps: Paso a paso
-          tips: Consejos y notas
           nutrition: Valor nutricional
           topics: Cocina y temas
           tags: Etiquetas

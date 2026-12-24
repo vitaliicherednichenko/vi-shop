@@ -12,11 +12,9 @@ ru:
           icon_size: "Размер иконок"
         recipe:
           parts: Части рецепта
-          intro: Вступление
           meta: Время / порции / сложность
           ingredients: Ингредиенты
           steps: Пошагово
-          tips: Советы и заметки
           nutrition: Пищевая ценность
           topics: Кухня и темы
           tags: Теги
