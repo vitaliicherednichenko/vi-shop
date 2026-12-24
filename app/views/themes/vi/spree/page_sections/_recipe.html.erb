@@ -72,9 +72,9 @@
               <li class="recipe__step-card" data-recipe-steps-target="card">
                 <% asset = recipe_step_image(product, step) %>
                 <% if asset.present? %>
-                  <%= spree_image_tag(asset, width: 600, height: 600, alt: step['text'].to_s.truncate(120), loading: :lazy) %>
+                  <%= spree_image_tag(asset, width: 600, alt: step['text'].to_s.truncate(120), loading: :lazy, class: 'recipe__step-photo') %>
                 <% elsif step['image_url'].present? %>
-                  <%= image_tag step['image_url'], alt: step['text'].to_s.truncate(120), loading: :lazy %>
+                  <%= image_tag step['image_url'], alt: step['text'].to_s.truncate(120), loading: :lazy, class: 'recipe__step-photo' %>
                 <% end %>
                 <div class="recipe__step-card-body">
                   <span class="recipe__step-badge">
