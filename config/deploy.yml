@@ -13,20 +13,7 @@ servers:
       - 46.225.112.132
     cmd: bundle exec sidekiq
     options:
-      # The box has 3.7 GB and no swap, while Committed_AS already sits around
-      # 4.4 GB. A burst inside an image job therefore cannot be absorbed: the
-      # kernel's only way to reclaim is to evict file-backed pages, so it throws
-      # out the executable pages of every process (page cache fell to 418 MB)
-      # and the whole machine stops answering without anything being OOM-killed.
-      #
-      # Cap the worker so a burst kills the worker instead of freezing the host.
-      # Sidekiq idles near 140 MB here, so 1g is plenty of headroom; if jobs do
-      # start getting killed at this limit, that is the burst we are looking for
-      # and it will show up in the container's exit codes rather than as an
-      # unreachable server.
       memory: 1g
-      # And if the kernel does have to pick a victim, make it pick this one
-      # rather than postgres or puma.
       oom-score-adj: 500
 
 # Enable SSL auto certification via Let's Encrypt and allow for multiple apps on a single web server.
@@ -38,11 +25,6 @@ proxy:
   host: menu-spree.online
   app_port: 3000
 
-# How long kamal-proxy waits for a new container to answer the health check
-# before giving up. The default of 30s is not enough here: this box has 2 cores
-# and also runs postgres, redis and a second app, so a cold Rails boot
-# (db:prepare + eager loading Spree) does not finish in time and the deploy
-# fails with "target failed to become healthy within configured timeout".
 deploy_timeout: 120
 
 # Credentials for your image host.
@@ -66,11 +48,8 @@ builder:
 #
 env:
   clear:
-    # libvips starts one worker thread per core for every single image
-    # operation. Sidekiq already runs two jobs side by side (config/sidekiq.yml),
-    # so letting each of them fan out again is more parallelism than two cores
-    # can serve. Pin vips to one thread per job.
     VIPS_CONCURRENCY: 1
+    MALLOC_ARENA_MAX: 2
   secret:
     - RAILS_MASTER_KEY
     - REDIS_URL
@@ -124,17 +103,9 @@ accessories:
   redis:
     image: redis:7-alpine
     host: 46.225.112.132
-    # Loopback only. Published on 0.0.0.0 this is an open, unauthenticated Redis
-    # on the public internet - which is how it previously ended up with a
-    # requirepass nobody here set. Containers reach it over the `kamal` network
-    # by name, so no public binding is needed.
     port: "127.0.0.1:6379:6379"
     env:
       secret:
         - REDIS_PASSWORD
-    # The $ is escaped so the SSH shell on the host leaves it alone; it must reach
-    # the container's own sh, which expands it from redis.env. Unescaped, the host
-    # shell substitutes an empty string and redis starts with no password at all.
-    cmd: 'sh -c "redis-server --requirepass \$REDIS_PASSWORD"'
     directories:
       - data:/data

@@ -1956,18 +1956,94 @@ body:has(.currency-and-locale-modal:not(.hidden)) .page-contents {
   @apply rounded-lg px-5 py-6 sm:px-7 sm:py-7;
 }
 
-.recipe__ingredients li {
-  @apply flex gap-3 py-2 border-b border-black/10 last:border-0;
+.recipe__plate {
+  width: 9rem;
+  margin: 0 auto 1.75rem;
 }
 
-.recipe__ingredients li::before {
-  content: "";
+.recipe__plate svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.recipe__plate-food {
+  transform-box: view-box;
+  transform-origin: 80px 76px;
+}
+
+.recipe__ingredients.is-playing .recipe__plate-food {
+  animation: recipe-plate-spin var(--recipe-plate-spin-duration, 2.4s) cubic-bezier(0.17, 0.67, 0.21, 1) forwards;
+}
+
+@keyframes recipe-plate-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(1080deg);
+  }
+}
+
+.recipe__ingredients li {
+  @apply relative flex items-center gap-3 py-2 border-b border-black/10 last:border-0;
+
+  border-bottom-color: transparent;
+  transition: border-color 0.45s ease 0.4s;
+}
+
+.recipe__ingredients li.is-visible {
+  border-bottom-color: rgb(0 0 0 / 10%);
+}
+
+.recipe__ingredients li:last-child.is-visible {
+  border-bottom-color: transparent;
+}
+
+.recipe__ingredient-icon {
   flex: none;
-  width: 0.5rem;
-  height: 0.5rem;
-  margin-top: 0.6rem;
-  border-radius: 9999px;
-  background-color: var(--recipe-accent);
+  width: 1.75rem;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  text-align: center;
+  opacity: 0;
+  transform: translate(var(--fall-x, 0), var(--fall-y, -5rem)) scale(0.2) rotate(var(--fall-spin, 200deg));
+  transition: opacity 0.4s ease, transform 1.05s cubic-bezier(0.22, 1.15, 0.36, 1);
+}
+
+.recipe__ingredients li.is-visible .recipe__ingredient-icon {
+  opacity: 1;
+  transform: none;
+}
+
+.recipe__ingredient-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) 0.4s;
+}
+
+.recipe__ingredients li.is-visible .recipe__ingredient-text {
+  clip-path: inset(0 0 0 0);
+}
+
+.recipe__ingredient-amount {
+  @apply text-sm font-semibold text-neutral-600;
+
+  flex: none;
+  margin-left: auto;
+  padding-left: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(0.4rem);
+  transition: opacity 0.45s ease 0.65s, transform 0.45s ease 0.65s;
+}
+
+.recipe__ingredients li.is-visible .recipe__ingredient-amount {
+  opacity: 1;
+  transform: none;
 }
 
 .recipe__step {
@@ -2114,10 +2190,30 @@ body:has(.currency-and-locale-modal:not(.hidden)) .page-contents {
 
 @media (prefers-reduced-motion: reduce) {
   .recipe__ring,
-  .recipe__step-card {
+  .recipe__step-card,
+  .recipe__ingredients li,
+  .recipe__ingredient-icon,
+  .recipe__ingredient-text,
+  .recipe__ingredient-amount {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .recipe__ingredient-text {
+    clip-path: none;
+  }
+
+  .recipe__ingredients li {
+    border-bottom-color: rgb(0 0 0 / 10%);
+  }
+
+  .recipe__ingredients li:last-child {
+    border-bottom-color: transparent;
+  }
+
+  .recipe__ingredients.is-playing .recipe__plate-food {
+    animation: none;
   }
 
   .recipe__ring .ring-value {

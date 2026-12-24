@@ -35,16 +35,53 @@
       <% end %>
 
       <% if section.preferred_show_ingredients && recipe['ingredient_groups'].present? %>
-        <div class="recipe__ingredients mt-10">
+        <div class="recipe__ingredients mt-10" data-controller="recipe-plate" data-recipe-plate-stagger-value="360">
           <h2 class="recipe__label"><%= Spree.t('storefront.recipe.ingredients') %></h2>
           <div class="recipe__panel">
+            <div class="recipe__plate" data-recipe-plate-target="plate" aria-hidden="true">
+              <svg viewBox="0 0 160 160" role="presentation" focusable="false">
+                <defs>
+                  <radialGradient id="recipe-plate-face" cx="36%" cy="30%" r="78%">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="100%" stop-color="#ece0d0" />
+                  </radialGradient>
+                  <radialGradient id="recipe-plate-food" cx="38%" cy="32%" r="80%">
+                    <stop offset="0%" stop-color="#e9a948" />
+                    <stop offset="100%" stop-color="#c4761e" />
+                  </radialGradient>
+                </defs>
+                <ellipse cx="80" cy="150" rx="52" ry="6" fill="rgb(0 0 0 / 8%)" />
+                <circle cx="80" cy="76" r="70" fill="url(#recipe-plate-face)" stroke="rgb(0 0 0 / 8%)" stroke-width="1.5" />
+                <circle cx="80" cy="76" r="58" fill="none" stroke="rgb(0 0 0 / 6%)" stroke-width="2" />
+                <g class="recipe__plate-food">
+                  <circle cx="80" cy="76" r="46" fill="url(#recipe-plate-food)" />
+                  <circle cx="66" cy="57" r="7" fill="#6f9f3f" />
+                  <circle cx="94" cy="59" r="6" fill="#c0392b" />
+                  <circle cx="106" cy="78" r="7" fill="#e8b53f" />
+                  <circle cx="92" cy="97" r="6" fill="#6f9f3f" />
+                  <circle cx="68" cy="99" r="7" fill="#e8b53f" />
+                  <circle cx="55" cy="79" r="6" fill="#c0392b" />
+                  <circle cx="80" cy="76" r="9" fill="#fff2dd" />
+                  <circle cx="83" cy="60" r="3.5" fill="#fff2dd" />
+                  <circle cx="61" cy="90" r="3.5" fill="#fff2dd" />
+                  <circle cx="99" cy="88" r="3" fill="#fff2dd" />
+                </g>
+              </svg>
+            </div>
             <% Array(recipe['ingredient_groups']).each_with_index do |group, index| %>
               <% if group['group'].present? %>
                 <h3 class="text-sm uppercase tracking-wide font-semibold <%= 'mt-6' if index.positive? %> mb-2"><%= group['group'] %></h3>
               <% end %>
               <ul>
                 <% Array(group['items']).each do |item| %>
-                  <li><span><%= item %></span></li>
+                  <% parts = recipe_ingredient_parts(item) %>
+                  <li data-recipe-plate-target="row">
+                    <span class="recipe__ingredient-icon" data-recipe-plate-target="icon" aria-hidden="true"><%= recipe_ingredient_icon(item) %></span>
+                    <span class="recipe__ingredient-text"><%= parts[:name] %></span>
+                    <% if parts[:amount].present? %>
+                      <span class="recipe__ingredient-amount"><%= parts[:amount] %></span>
+                    <% end %>
+                  </li>
                 <% end %>
               </ul>
             <% end %>

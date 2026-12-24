@@ -19,10 +19,10 @@
               <% images.each do |image| %>
                 <div class="swiper-slide !h-min cursor-pointer w-full">
                   <div
-                    class="relative aspect-1 w-full block "
+                    class="relative aspect-[3/2] w-full block "
                     id="thumb-desktop-product-image-<%= gallery_image_dom_id(image) %>"
                     data-turbo-permanent>
-                    <%= gallery_image_tag(image, width: 100, height: 100, alt: gallery_image_alt(image, product), class: 'w-full h-full') %>
+                    <%= gallery_image_tag(image, width: 100, height: 67, alt: gallery_image_alt(image, product), class: 'w-full h-full') %>
                   </div>
                 </div>
               <% end %>
@@ -52,14 +52,14 @@
             <% images.each do |image| %>
               <div class="swiper-slide w-full">
                 <div
-                  class="product-image relative w-full aspect-1"
+                  class="product-image relative w-full aspect-[3/2]"
                   id="main-desktop-product-image-<%= gallery_image_dom_id(image) %>"
                   data-turbo-permanent>
-                  <%= link_to gallery_image_zoom_src(image, width: 1000, height: 1000), data: { pswp_width: "2000", pswp_height: "2000" } do %>
+                  <%= link_to gallery_image_zoom_src(image, width: 1000, height: 667), data: { pswp_width: "2000", pswp_height: "1333" } do %>
                     <div class="zoom-icon hidden absolute bottom-2 right-2 p-4 bg-background rounded-full opacity-75 hover:opacity-100">
                       <%= render 'spree/shared/icons/zoom' %>
                     </div>
-                    <%= gallery_image_tag(image, width: 1000, height: 1000, alt: gallery_image_alt(image, product), class: 'w-full h-full') %>
+                    <%= gallery_image_tag(image, width: 1000, height: 667, alt: gallery_image_alt(image, product), class: 'w-full h-full') %>
                   <% end %>
                 </div>
               </div>
@@ -92,12 +92,12 @@
       }'>
         <div class="swiper-wrapper">
           <% images.each do |image| %>
-            <div class="swiper-slide aspect-1" id="swiper-slide-<%= gallery_image_dom_id(image) %>">
-              <%= link_to gallery_image_zoom_src(image, width: 2000, height: 2000), class: "absolute top-2 right-2 p-2 bg-background rounded-full opacity-75 hover:opacity-100", data: { pswp_width: "2000", pswp_height: "2000" } do %>
+            <div class="swiper-slide aspect-[3/2]" id="swiper-slide-<%= gallery_image_dom_id(image) %>">
+              <%= link_to gallery_image_zoom_src(image, width: 2000, height: 1333), class: "absolute top-2 right-2 p-2 bg-background rounded-full opacity-75 hover:opacity-100", data: { pswp_width: "2000", pswp_height: "1333" } do %>
                 <%= render 'spree/shared/icons/zoom' %>
               <% end %>
               <%= render 'spree/products/label', product: product, mobile_pdp: true %>
-              <%= gallery_image_tag(image, width: 360, height: 360, alt: gallery_image_alt(image, product), class: 'h-full w-full object-cover object-center', style: 'min-height: 358px') %>
+              <%= gallery_image_tag(image, width: 360, height: 240, alt: gallery_image_alt(image, product), class: 'h-full w-full object-cover object-center', style: 'min-height: 240px') %>
             </div>
           <% end %>
           <% if video_url.present? %>

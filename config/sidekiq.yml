@@ -1,10 +1,1 @@
-# This box runs the web app, postgres, redis and a second application on two
-# cores with under 4 GB of RAM. Sidekiq's default concurrency of 5 is far too
-# much here: a bulk recipe import enqueues thousands of
-# ActiveStorage::AnalyzeJob / TransformJob, each of which shells out to vips,
-# and five of those in parallel drove the load average past 60 and took the
-# whole machine off the network (HTTP and SSH both stopped answering).
-#
-# Two workers keep one core free for puma, postgres and redis. The queue drains
-# slower, but the storefront stays up while it does.
-:concurrency: 2
+:concurrency: 1

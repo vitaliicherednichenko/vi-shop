@@ -17,6 +17,15 @@ Spree.config do |config|
   # Uncomment to stop tracking inventory levels in the application
   # config.track_inventory_levels = false
   config.product_properties_enabled = true
+
+  config.product_image_variant_sizes = {
+    mini: [128, 86],
+    small: [256, 171],
+    medium: [400, 267],
+    large: [720, 480],
+    xlarge: [2000, 1333],
+    og_image: [1200, 630]
+  }
 end
 
 # Background job queue names
