@@ -1,5 +1,11 @@
 <turbo-frame id="main-product-<%= product.id %>" target="_top">
   <% current_variant = @selected_variant || @variant_from_options || product.first_or_default_variant(current_currency) %>
+  <% page_background = product.page_background_image %>
+  <% if page_background&.attached? && page_background.variable? %>
+    <style>
+      :root { --product-table: url("<%= spree_image_url(page_background, width: 960) %>"); }
+    </style>
+  <% end %>
   <div class="main-product-container" style="<%= section_styles(section) %>">
     <div class="page-container lg:mb-16">
       <%= render 'spree/products/breadcrumbs', product: product, taxons: product_breadcrumb_taxons(product) %>

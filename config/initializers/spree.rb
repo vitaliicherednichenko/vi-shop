@@ -65,6 +65,10 @@ end
 Rails.application.config.after_initialize do
   Rails.application.config.spree_admin.products_actions_partials << 'spree/admin/products/import_google_sheets'
   Rails.application.config.spree_storefront.head_partials << 'spree/shared/google_site_verification'
+
+  Rails.application.config.spree_admin.product_form_sidebar_partials << 'spree/admin/products/form/background'
+  Spree::PermittedAttributes.product_attributes << :background_image
+  Spree::PermittedAttributes.taxon_attributes << :background_image
   Spree.admin.tables.products.update :name,
                                      sort_scope_asc: :ascend_by_translated_name,
                                      sort_scope_desc: :descend_by_translated_name

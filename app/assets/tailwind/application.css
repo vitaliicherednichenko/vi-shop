@@ -1903,13 +1903,59 @@ body:has(.currency-and-locale-modal:not(.hidden)) .page-contents {
 :root {
   --recipe-accent: #b02a1f;
   --recipe-accent-text: #ffffff;
-  --recipe-panel: #faf3ea;
+  --recipe-ring-track: #e7dccd;
   --recipe-measure: 48rem;
+  --kitchen-wash: 0.12;
+
+  /* The table a recipe is laid out on. The product page overrides this with the
+     photo set on the product or inherited from its category; `none` is a valid
+     background layer, so with no photo the page simply keeps the wood colour
+     below instead of requesting an image that is not there. */
+  --product-table: none;
+}
+
+body:has(#product-details-page) {
+  background-color: #916c4b;
+  background-image:
+    linear-gradient(rgb(255 246 232 / var(--kitchen-wash)), rgb(255 246 232 / var(--kitchen-wash))),
+    var(--product-table);
+  background-position: top center;
+  background-repeat: repeat-y;
+  background-size: auto, 100% auto;
+}
+
+@media (max-width: 900px) {
+  body:has(#product-details-page) {
+    background-size: auto, 190% auto;
+  }
+}
+
+body:has(#product-details-page) main.page-contents [style*="--section-background"] {
+  background-color: transparent !important;
+}
+
+body:has(#product-details-page) .main-product-container > .page-container,
+body:has(#product-details-page) main.page-contents .recipe__steps,
+body:has(#product-details-page) main.page-contents .risk-reducers {
+  background-color: #fff;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 2px rgb(50 25 5 / 10%), 0 14px 36px rgb(50 25 5 / 16%);
+}
+
+body:has(#product-details-page) .main-product-container > .page-container {
+  max-width: 76rem;
+
+  @apply px-5 py-8 sm:px-8 sm:py-10;
 }
 
 .recipe {
   max-width: var(--recipe-measure);
   margin-inline: auto;
+  background-color: #fff;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 2px rgb(50 25 5 / 10%), 0 14px 36px rgb(50 25 5 / 16%);
+
+  @apply px-5 py-8 sm:px-10 sm:py-10;
 }
 
 .recipe p {
@@ -1951,50 +1997,86 @@ body:has(.currency-and-locale-modal:not(.hidden)) .page-contents {
 }
 
 .recipe__panel {
-  background-color: var(--recipe-panel);
-
-  @apply rounded-lg px-5 py-6 sm:px-7 sm:py-7;
+  @apply rounded-lg py-2;
 }
 
-.recipe__plate {
-  width: 9rem;
-  margin: 0 auto 1.75rem;
+.recipe__panel--fridge {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
-.recipe__plate svg {
+@media (min-width: 640px) {
+  .recipe__panel--fridge {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 2rem;
+  }
+}
+
+.recipe__ingredients-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.recipe__fridge {
+  position: relative;
+  flex: none;
+  width: 8.5rem;
+  height: 17rem;
+  margin: 0 auto;
+  perspective: 900px;
+}
+
+@media (min-width: 640px) {
+  .recipe__fridge {
+    align-self: stretch;
+    width: 9.5rem;
+    height: auto;
+    min-height: 15rem;
+    max-height: 34rem;
+    margin: 0;
+  }
+}
+
+.recipe__fridge-body {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
 }
 
-.recipe__plate-food {
-  transform-box: view-box;
-  transform-origin: 80px 76px;
+.recipe__fridge-door {
+  position: absolute;
+  left: 7.5%;
+  top: 3.333%;
+  width: 85%;
+  height: 69.333%;
+  transform-origin: left center;
+  transform: rotateY(var(--recipe-door-angle, 0deg));
+  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+  filter: drop-shadow(-2px 2px 6px rgb(0 0 0 / 18%));
+  will-change: transform;
 }
 
-.recipe__ingredients.is-playing .recipe__plate-food {
-  animation: recipe-plate-spin var(--recipe-plate-spin-duration, 2.4s) cubic-bezier(0.17, 0.67, 0.21, 1) forwards;
+.recipe__fridge-stock {
+  opacity: 0;
+  transition: opacity 0.6s ease;
 }
 
-@keyframes recipe-plate-spin {
-  from {
-    transform: rotate(0deg);
-  }
-
-  to {
-    transform: rotate(1080deg);
-  }
+.recipe__ingredients.is-open .recipe__fridge-stock {
+  opacity: 1;
 }
 
 .recipe__ingredients li {
   @apply relative flex items-center gap-3 py-2 border-b border-black/10 last:border-0;
 
   border-bottom-color: transparent;
-  transition: border-color 0.45s ease 0.4s;
+  transition: border-color 0.3s ease;
 }
 
 .recipe__ingredients li.is-visible {
   border-bottom-color: rgb(0 0 0 / 10%);
+  transition: border-color 0.45s ease 0.4s;
 }
 
 .recipe__ingredients li:last-child.is-visible {
@@ -2008,24 +2090,26 @@ body:has(.currency-and-locale-modal:not(.hidden)) .page-contents {
   line-height: 1.5;
   text-align: center;
   opacity: 0;
-  transform: translate(var(--fall-x, 0), var(--fall-y, -5rem)) scale(0.2) rotate(var(--fall-spin, 200deg));
-  transition: opacity 0.4s ease, transform 1.05s cubic-bezier(0.22, 1.15, 0.36, 1);
+  transform: translate(var(--fall-x, 0), var(--fall-y, -5rem)) scale(var(--fall-scale, 0.3)) rotate(var(--fall-spin, 200deg));
+  transition: opacity 0.2s ease 0.45s, transform 0.75s cubic-bezier(0.45, 0, 0.55, 1);
 }
 
 .recipe__ingredients li.is-visible .recipe__ingredient-icon {
   opacity: 1;
   transform: none;
+  transition: opacity 0.15s ease, transform 1.05s cubic-bezier(0.22, 1.15, 0.36, 1);
 }
 
 .recipe__ingredient-text {
   flex: 1 1 auto;
   min-width: 0;
   clip-path: inset(0 100% 0 0);
-  transition: clip-path 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) 0.4s;
+  transition: clip-path 0.3s cubic-bezier(0.55, 0, 0.55, 0.2);
 }
 
 .recipe__ingredients li.is-visible .recipe__ingredient-text {
   clip-path: inset(0 0 0 0);
+  transition: clip-path 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) 0.4s;
 }
 
 .recipe__ingredient-amount {
@@ -2038,12 +2122,13 @@ body:has(.currency-and-locale-modal:not(.hidden)) .page-contents {
   white-space: nowrap;
   opacity: 0;
   transform: translateY(0.4rem);
-  transition: opacity 0.45s ease 0.65s, transform 0.45s ease 0.65s;
+  transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
 .recipe__ingredients li.is-visible .recipe__ingredient-amount {
   opacity: 1;
   transform: none;
+  transition: opacity 0.45s ease 0.65s, transform 0.45s ease 0.65s;
 }
 
 .recipe__step {
@@ -2129,7 +2214,7 @@ body:has(.currency-and-locale-modal:not(.hidden)) .page-contents {
 }
 
 .recipe__ring .ring-track {
-  stroke: var(--recipe-panel);
+  stroke: var(--recipe-ring-track);
 }
 
 .recipe__ring .ring-value {
@@ -2212,8 +2297,13 @@ body:has(.currency-and-locale-modal:not(.hidden)) .page-contents {
     border-bottom-color: transparent;
   }
 
-  .recipe__ingredients.is-playing .recipe__plate-food {
-    animation: none;
+  .recipe__fridge-door {
+    transform: rotateY(-62deg);
+    transition: none;
+  }
+
+  .recipe__fridge-stock {
+    opacity: 1;
   }
 
   .recipe__ring .ring-value {

@@ -1,0 +1,28 @@
+<div class="card mb-6">
+  <div class="card-header">
+    <h5 class="card-title"><%= Spree.t('admin.background.title') %></h5>
+  </div>
+
+  <div class="card-body">
+    <%= f.spree_file_field :background_image,
+          width: 320,
+          height: 213,
+          label: false,
+          help: Spree.t('admin.background.product_help') %>
+  </div>
+
+  <% inherited_taxon = product.persisted? && !product.background_image.attached? ? product.background_image_taxon : nil %>
+  <% if inherited_taxon %>
+    <div class="card-body border-t">
+      <p class="text-sm text-gray-600 mb-3">
+        <%= Spree.t('admin.background.inherited_from_html',
+                    taxon: link_to(inherited_taxon.pretty_name,
+                                   spree.edit_admin_taxonomy_taxon_path(inherited_taxon.taxonomy, inherited_taxon),
+                                   class: 'underline')) %>
+      </p>
+      <%= spree_image_tag inherited_taxon.background_image,
+                          width: 320, height: 213,
+                          class: 'img-fluid rounded', loading: :lazy %>
+    </div>
+  <% end %>
+</div>

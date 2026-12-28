@@ -2,6 +2,8 @@ module Vi
   module Spree
     module ProductDecorator
       def self.prepended(base)
+        base.has_one_attached :background_image, service: ::Spree.public_storage_service_name
+
         base.before_validation :generate_sku, on: :create
         base.before_validation :set_default_price, on: :create
         base.after_create :set_default_shop_stock
@@ -105,6 +107,19 @@ module Vi
           definition.name = "Recipe (#{locale})"
           definition.display_on = 'both'
         end
+      end
+
+      def page_background_image
+        return background_image if background_image.attached?
+
+        background_image_taxon&.background_image
+      end
+
+      def background_image_taxon
+        taxons.
+          includes(background_image_attachment: :blob).
+          select { |taxon| taxon.background_image.attached? }.
+          max_by { |taxon| taxon.depth.to_i }
       end
 
       def video_url

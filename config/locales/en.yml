@@ -3,6 +3,11 @@ en:
     view_all: "View all"
     explore_taxon: "Explore %{taxon_name}"
     admin:
+      background:
+        title: Page background
+        product_help: Photo of a table the recipe is laid out on. Shot from above, ingredients to one side, plenty of bare surface in the middle. Leave empty to use the category's background.
+        taxon_help: Used by every product in this category that has no background of its own.
+        inherited_from_html: Inherited from the category %{taxon}.
       products:
         video:
           title: Video

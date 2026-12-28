@@ -5,6 +5,11 @@ es:
     view_all: "Ver todo"
     explore_taxon: "Explorar «%{taxon_name}»"
     admin:
+      background:
+        title: Fondo de la página
+        product_help: Foto de una mesa sobre la que se dispone la receta. Tomada desde arriba, los ingredientes a un lado y la superficie libre en el centro. Déjalo vacío para usar el fondo de la categoría.
+        taxon_help: Lo usan todos los productos de esta categoría que no tengan un fondo propio.
+        inherited_from_html: Heredado de la categoría %{taxon}.
       page_builder:
         social_links:
           hint: "Deja el campo vacío para ocultar la red. Puedes poner la URL completa o solo el usuario."
