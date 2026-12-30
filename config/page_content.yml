@@ -11,10 +11,10 @@
 # Changing the Russian text in the admin means changing the key here too.
 
 # ---------------------------------------------------------------- layout
-"Больше 200 домашних рецептов — с пошаговыми фото, временем и расчётом калорий":
-  en: "Over 200 home recipes — with step-by-step photos, timings and calorie counts"
-  uk: "Понад 200 домашніх рецептів — з покроковими фото, часом і розрахунком калорій"
-  es: "Más de 200 recetas caseras: con fotos paso a paso, tiempos y cálculo de calorías"
+"Домашние рецепты — с пошаговыми фото, временем и расчётом калорий":
+  en: "Home recipes — with step-by-step photos, timings and calorie counts"
+  uk: "Домашні рецепти — з покроковими фото, часом і розрахунком калорій"
+  es: "Recetas caseras: con fotos paso a paso, tiempos y cálculo de calorías"
 "Подпишитесь, чтобы не пропускать новые рецепты":
   en: "Subscribe so you never miss a new recipe"
   uk: "Підпишіться, щоб не пропускати нові рецепти"
@@ -235,54 +235,10 @@
   en: "Recipes by category"
   uk: "Рецепти за категоріями"
   es: "Recetas por categoría"
-"Больше двухсот рецептов, разложенных по тому, что вы собираетесь готовить.":
-  en: "More than two hundred recipes, sorted by what you are about to cook."
-  uk: "Понад двісті рецептів, розкладених за тим, що ви збираєтеся готувати."
-  es: "Más de doscientas recetas, ordenadas por lo que vas a cocinar."
-"59 рецептов":
-  en: "59 recipes"
-  uk: "59 рецептів"
-  es: "59 recetas"
-"44 рецепта":
-  en: "44 recipes"
-  uk: "44 рецепти"
-  es: "44 recetas"
-"40 рецептов":
-  en: "40 recipes"
-  uk: "40 рецептів"
-  es: "40 recetas"
-"38 рецептов":
-  en: "38 recipes"
-  uk: "38 рецептів"
-  es: "38 recetas"
-"32 рецепта":
-  en: "32 recipes"
-  uk: "32 рецепти"
-  es: "32 recetas"
-"28 рецептов":
-  en: "28 recipes"
-  uk: "28 рецептів"
-  es: "28 recetas"
-"24 рецепта":
-  en: "24 recipes"
-  uk: "24 рецепти"
-  es: "24 recetas"
-"15 рецептов":
-  en: "15 recipes"
-  uk: "15 рецептів"
-  es: "15 recetas"
-"13 рецептов":
-  en: "13 recipes"
-  uk: "13 рецептів"
-  es: "13 recetas"
-"12 рецептов":
-  en: "12 recipes"
-  uk: "12 рецептів"
-  es: "12 recetas"
-"11 рецептов":
-  en: "11 recipes"
-  uk: "11 рецептів"
-  es: "11 recetas"
+"Рецепты, разложенные по тому, что вы собираетесь готовить.":
+  en: "Recipes sorted by what you are about to cook."
+  uk: "Рецепти, розкладені за тим, що ви збираєтеся готувати."
+  es: "Recetas ordenadas por lo que vas a cocinar."
 
 # -------------------------------------------------------------- about block
 "Готовим по-домашнему":
@@ -307,26 +263,26 @@
   en: "New Year menu"
   uk: "Новорічне меню"
   es: "Menú de Nochevieja"
-"18 рецептов: закуски, горячее и десерты на 31 декабря.":
-  en: "18 recipes: starters, mains and desserts for 31 December."
-  uk: "18 рецептів: закуски, гаряче й десерти на 31 грудня."
-  es: "18 recetas: entrantes, platos principales y postres para el 31 de diciembre."
+"Закуски, горячее и десерты на 31 декабря.":
+  en: "Starters, mains and desserts for 31 December."
+  uk: "Закуски, гаряче й десерти на 31 грудня."
+  es: "Entrantes, platos principales y postres para el 31 de diciembre."
 "Смотреть подборку":
   en: "View the selection"
   uk: "Дивитися добірку"
   es: "Ver la selección"
-"10 рецептов, которые готовятся заранее.":
-  en: "10 recipes you can make ahead."
-  uk: "10 рецептів, які готуються заздалегідь."
-  es: "10 recetas que se preparan con antelación."
-"10 рецептов к сочельнику и Рождеству.":
-  en: "10 recipes for Christmas Eve and Christmas Day."
-  uk: "10 рецептів до Святвечора та Різдва."
-  es: "10 recetas para Nochebuena y Navidad."
-"Три рецепта к чаю на праздничные каникулы.":
-  en: "Three recipes to go with tea over the holidays."
-  uk: "Три рецепти до чаю на святкові канікули."
-  es: "Tres recetas para acompañar el té durante las fiestas."
+"Всё можно приготовить заранее.":
+  en: "Everything can be made ahead."
+  uk: "Усе можна приготувати заздалегідь."
+  es: "Todo se puede preparar con antelación."
+"К сочельнику и Рождеству.":
+  en: "For Christmas Eve and Christmas Day."
+  uk: "До Святвечора та Різдва."
+  es: "Para Nochebuena y Navidad."
+"К чаю на праздничные каникулы.":
+  en: "To go with tea over the holidays."
+  uk: "До чаю на святкові канікули."
+  es: "Para acompañar el té durante las fiestas."
 
 # ------------------------------------------------------------ video block
 "Видео":
