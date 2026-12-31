@@ -2385,6 +2385,17 @@ body:has(#product-details-page) .main-product-container > .page-container {
   @apply text-sm leading-6;
 }
 
+.locale-no-flag {
+  display: inline-block;
+  min-width: 1.3333em;
+  font-size: 0.85em;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
 .social-links__item {
   width: calc(var(--social-icon-size, 28px) * 1.75);
   height: calc(var(--social-icon-size, 28px) * 1.75);

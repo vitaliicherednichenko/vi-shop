@@ -345,3 +345,49 @@
   en: "Browse all recipes"
   uk: "Відкрити всі рецепти"
   es: "Ver todas las recetas"
+
+# ------------------------------------------------- header nav
+"Вторые блюда":
+  en: "Main courses"
+  uk: "Другі страви"
+  es: "Segundos platos"
+"Мясные":
+  en: "Meat"
+  uk: "М'ясні"
+  es: "Carnes"
+"Рыбное":
+  en: "Fish"
+  uk: "Рибне"
+  es: "Pescado"
+"Овощные":
+  en: "Vegetable Dishes"
+  uk: "Овочеві"
+  es: "De verduras"
+"Вегетарианские рецепты":
+  en: "Vegetarian Recipes"
+  uk: "Вегетаріанські рецепти"
+  es: "Recetas vegetarianas"
+"Диетические блюда":
+  en: "Diet Dishes"
+  uk: "Дієтичні страви"
+  es: "Platos dietéticos"
+"Блюда в духовке":
+  en: "Oven Dishes"
+  uk: "Страви в духовці"
+  es: "Platos al horno"
+"Блюда в мультиварке":
+  en: "Multicooker Dishes"
+  uk: "Страви в мультиварці"
+  es: "Platos en olla multicocción"
+"Блюда в мультипечи":
+  en: "Multi-Oven Dishes"
+  uk: "Страви в мультипечі"
+  es: "Platos en la multifreidora de aire"
+"Техника":
+  en: "Oven and multicooker"
+  uk: "Духовка та мультиварка"
+  es: "Horno y multicocción"
+"Результаты поиска":
+  en: "Search results"
+  uk: "Результати пошуку"
+  es: "Resultados de búsqueda"
