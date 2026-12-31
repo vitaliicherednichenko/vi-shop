@@ -2,6 +2,8 @@
 
 module Spree
   module MediaGalleryHelper
+    include Spree::YoutubeShortsHelper
+
     INTERNAL_IMAGE_ALT = /\A(?:main|step)(?::\d+)?\z/
 
     def gallery_image_url?(image)
@@ -52,13 +54,7 @@ module Spree
     end
 
     def video_thumbnail_url(url)
-      return nil if url.blank?
-
-      if url.include?('youtu.be')
-        id = url.split('youtu.be/').last.to_s.split('?').first
-      elsif url.include?('youtube.com')
-        id = url.split('v=').last.to_s.split('&').first
-      end
+      id = youtube_video_id(url)
 
       "https://img.youtube.com/vi/#{id}/hqdefault.jpg" if id.present?
     end

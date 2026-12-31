@@ -67,7 +67,7 @@
             <% if video_url.present? %>
               <div class="swiper-slide w-full">
                 <div class="product-image relative w-full aspect-1 flex items-center justify-center bg-black" id="main-desktop-product-video-<%= product.id %>" data-turbo-permanent>
-                  <div class="w-full"><%= render 'spree/products/video', product: product %></div>
+                  <div class="w-full h-full"><%= render 'spree/products/video', product: product %></div>
                 </div>
               </div>
             <% end %>
@@ -102,7 +102,7 @@
           <% end %>
           <% if video_url.present? %>
             <div class="swiper-slide aspect-1 flex items-center justify-center bg-black" id="swiper-slide-video-<%= product.id %>">
-              <div class="w-full"><%= render 'spree/products/video', product: product %></div>
+              <div class="w-full h-full"><%= render 'spree/products/video', product: product %></div>
             </div>
           <% end %>
         </div>
