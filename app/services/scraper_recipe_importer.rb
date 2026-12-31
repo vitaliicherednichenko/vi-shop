@@ -18,6 +18,8 @@ class ScraperRecipeImporter
     'Topics' => { 'en' => 'Topics', 'uk' => 'Теми', 'ru' => 'Темы', 'es' => 'Temas' }
   }.freeze
   MAIN_IMAGE_ALT = 'main'
+  MAIN_IMAGE_ALT_AT = ->(position) { position <= 1 ? MAIN_IMAGE_ALT : "#{MAIN_IMAGE_ALT}:#{position}" }
+  STEP_IMAGE_POSITION_OFFSET = 100
 
   def initialize(root = nil, store: nil, limit: nil, categories: nil, attach_images: true, status: nil)
     @root = Pathname.new(File.expand_path(root.presence || ENV.fetch('RECIPES_PATH', DEFAULT_ROOT), Rails.root))
@@ -193,16 +195,23 @@ class ScraperRecipeImporter
 
   def attach_images(product, dir, base)
     changed = false
+    main_position = 0
 
     Array(base['images']).each do |image|
-      file = image['file'].to_s
-      path = dir.join(file)
+      step = image['role'].to_s == 'step'
+      main_position += 1 unless step
+
+      path = dir.join(image['file'].to_s)
       next unless path.file?
 
-      alt = image['role'] == 'step' ? Recipes::Payload::STEP_IMAGE_ALT.call(image['step']) : MAIN_IMAGE_ALT
+      alt, position = if step
+                        [Recipes::Payload::STEP_IMAGE_ALT.call(image['step']), STEP_IMAGE_POSITION_OFFSET + image['step'].to_i]
+                      else
+                        [MAIN_IMAGE_ALT_AT.call(main_position), main_position]
+                      end
       next if product.media.any? { |asset| asset.alt == alt }
 
-      asset = product.media.new(alt: alt, position: image['role'] == 'step' ? 100 + image['step'].to_i : 1)
+      asset = product.media.new(alt: alt, position: position)
       asset.attachment.attach(io: path.open, filename: path.basename.to_s)
       asset.save!
       changed = true

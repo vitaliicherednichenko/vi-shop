@@ -2,6 +2,8 @@
 
 module Spree
   module MediaGalleryHelper
+    INTERNAL_IMAGE_ALT = /\A(?:main|step)(?::\d+)?\z/
+
     def gallery_image_url?(image)
       image.is_a?(String)
     end
@@ -15,7 +17,10 @@ module Spree
     end
 
     def gallery_image_alt(image, product = nil)
-      gallery_image_url?(image) ? product&.name : image_alt(image)
+      return product&.name if gallery_image_url?(image)
+
+      alt = image_alt(image)
+      alt.to_s.match?(INTERNAL_IMAGE_ALT) ? (product&.name || alt) : alt
     end
 
     def gallery_image_tag(image, width:, height:, **options)

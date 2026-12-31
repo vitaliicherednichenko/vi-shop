@@ -2311,7 +2311,10 @@ body:has(#product-details-page) .main-product-container > .page-container {
   }
 }
 
-/* Steps carousel: up to four cards per row on desktop, snapped horizontal scrolling. */
+.recipe__steps {
+  padding-inline: 8px;
+}
+
 .recipe__steps-head {
   @apply flex items-end justify-between gap-4 mb-5;
 }

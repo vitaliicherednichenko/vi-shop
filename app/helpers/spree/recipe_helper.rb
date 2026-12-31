@@ -3,9 +3,12 @@
 module Spree
   module RecipeHelper
     DIFFICULTY_KEYS = {
-      'easy' => 'easy', 'легко' => 'easy', 'fácil' => 'easy', 'facil' => 'easy',
-      'medium' => 'medium', 'середньо' => 'medium', 'средне' => 'medium', 'medio' => 'medium',
-      'hard' => 'hard', 'складно' => 'hard', 'сложно' => 'hard', 'difícil' => 'hard', 'dificil' => 'hard'
+      'easy' => 'easy', 'легко' => 'easy', 'легка' => 'easy', 'лёгкая' => 'easy', 'легкая' => 'easy',
+      'fácil' => 'easy', 'facil' => 'easy',
+      'medium' => 'medium', 'середньо' => 'medium', 'середня' => 'medium', 'средне' => 'medium',
+      'средняя' => 'medium', 'medio' => 'medium', 'media' => 'medium',
+      'hard' => 'hard', 'складно' => 'hard', 'складна' => 'hard', 'сложно' => 'hard', 'сложная' => 'hard',
+      'difícil' => 'hard', 'dificil' => 'hard'
     }.freeze
 
     def product_recipe(product)
