@@ -1904,7 +1904,7 @@ body:has(.currency-and-locale-modal:not(.hidden)) .page-contents {
   --recipe-accent: #b02a1f;
   --recipe-accent-text: #ffffff;
   --recipe-ring-track: #e7dccd;
-  --recipe-measure: 48rem;
+  --recipe-measure: 64rem;
   --kitchen-wash: 0.12;
 
   /* The table a recipe is laid out on. The product page overrides this with the
@@ -2351,13 +2351,19 @@ body:has(#product-details-page) .main-product-container > .page-container {
   @apply shrink-0 mb-0;
 
   scroll-snap-align: start;
-  /* one card per row on phones, two on tablets, four from the desktop breakpoint up */
+  /* one card per row on phones, two on small tablets, three from 768px, four from 1024px up */
   width: calc(85% - 1rem);
 }
 
 @media (min-width: 640px) {
   .recipe__steps-track > .recipe__step-card {
     width: calc(50% - 0.5rem);
+  }
+}
+
+@media (min-width: 768px) {
+  .recipe__steps-track > .recipe__step-card {
+    width: calc(33.3333% - 0.6667rem);
   }
 }
 
@@ -2368,7 +2374,7 @@ body:has(#product-details-page) .main-product-container > .page-container {
 }
 
 .recipe__steps-track .recipe__step-card img {
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 3 / 2;
 }
 
 .recipe__steps-track .recipe__step-card-body {
